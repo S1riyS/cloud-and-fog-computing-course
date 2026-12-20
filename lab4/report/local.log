@@ -1,0 +1,95 @@
+❯ kubectl config current-context
+k3d-lab4
+❯ kubectl apply -f src/broken_manifest.yaml
+deployment.apps/slow-app created
+❯ kubectl get pods -w
+NAME                        READY   STATUS              RESTARTS   AGE
+slow-app-7fb745c68f-wbnnr   0/1     ContainerCreating   0          0s
+slow-app-7fb745c68f-wbnnr   0/1     ContainerCreating   0          0s
+slow-app-7fb745c68f-wbnnr   1/1     Running             0          7s
+slow-app-7fb745c68f-wbnnr   1/1     Running             1 (0s ago)   60s
+slow-app-7fb745c68f-wbnnr   1/1     Running             2 (0s ago)   110s
+slow-app-7fb745c68f-wbnnr   1/1     Running             3 (0s ago)   2m40s
+slow-app-7fb745c68f-wbnnr   1/1     Running             4 (0s ago)   3m30s
+❯ kubectl get pods
+NAME                        READY   STATUS    RESTARTS     AGE
+slow-app-7fb745c68f-wbnnr   1/1     Running   4 (0s ago)   3m30s
+❯ kubectl get events --sort-by='.lastTimestamp' > report/incident_evidence.log
+❯ kubectl describe pods -l app=probe-demo >> report/incident_evidence.log
+
+❯ kubectl config current-context
+k3d-lab4
+❯ kubectl delete -f src/broken_manifest.yaml
+❯ kubectl apply -f src/fixed_manifest.yaml
+deployment.apps/slow-app created
+❯ kubectl get pods -w
+NAME                        READY   STATUS              RESTARTS   AGE
+slow-app-68d66765f5-48vsz   0/1     ContainerCreating   0          0s
+slow-app-68d66765f5-48vsz   0/1     ContainerCreating   0          1s
+slow-app-68d66765f5-48vsz   0/1     Running             0          1s
+slow-app-68d66765f5-48vsz   0/1     Running             0          41s
+slow-app-68d66765f5-48vsz   1/1     Running             0          41s
+❯ kubectl get pods
+NAME                        READY   STATUS    RESTARTS   AGE
+slow-app-68d66765f5-48vsz   1/1     Running   0          3m18s
+❯ kubectl describe pods -l app=probe-demo
+Name:             slow-app-68d66765f5-48vsz
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             k3d-lab4-server-0/172.20.0.2
+Start Time:       Sun, 20 Dec 2026 15:22:02 +0300
+Labels:           app=probe-demo
+                  pod-template-hash=68d66765f5
+Annotations:      <none>
+Status:           Running
+IP:               10.42.0.15
+IPs:
+  IP:           10.42.0.15
+Controlled By:  ReplicaSet/slow-app-68d66765f5
+Containers:
+  app:
+    Container ID:  containerd://6325029e22e7d4bc90c7cbcf1198f0a9fe27d098bd2cfd05f98fe664550a366f
+    Image:         busybox:1.36
+    Image ID:      docker.io/library/busybox@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      sh
+      -c
+      sleep 35 && touch /tmp/healthy && sleep 3600
+    State:          Running
+      Started:      Sun, 20 Dec 2026 15:22:03 +0300
+    Ready:          True
+    Restart Count:  0
+    Liveness:       exec [test -f /tmp/healthy] delay=0s timeout=1s period=5s successThreshold=1 failureThreshold=3
+    Startup:        exec [test -f /tmp/healthy] delay=0s timeout=1s period=5s successThreshold=1 failureThreshold=10
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-smvgh (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-smvgh:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                    From               Message
+  ----     ------     ----                   ----               -------
+  Normal   Scheduled  3m18s                  default-scheduler  Successfully assigned default/slow-app-68d66765f5-48vsz to k3d-lab4-server-0
+  Normal   Pulled     3m17s                  kubelet            spec.containers{app}: Container image "busybox:1.36" already present on machine and can be accessed by the pod
+  Normal   Created    3m17s                  kubelet            spec.containers{app}: Container created
+  Normal   Started    3m17s                  kubelet            spec.containers{app}: Container started
+  Warning  Unhealthy  2m42s (x7 over 3m12s)  kubelet            spec.containers{app}: Startup probe failed:

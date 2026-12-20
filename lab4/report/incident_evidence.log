@@ -1,0 +1,90 @@
+LAST SEEN   TYPE      REASON                           OBJECT                           MESSAGE
+16m         Normal    Starting                         node/k3d-lab4-server-0           
+3m30s       Normal    Scheduled                        pod/slow-app-7fb745c68f-wbnnr    Successfully assigned default/slow-app-7fb745c68f-wbnnr to k3d-lab4-server-0
+16m         Normal    CertificateExpirationOK          node/k3d-lab4-server-0           Node and Certificate Authority certificates managed by k3s are OK
+16m         Normal    Starting                         node/k3d-lab4-server-0           Starting kubelet.
+16m         Warning   InvalidDiskCapacity              node/k3d-lab4-server-0           invalid capacity 0 on image filesystem
+16m         Normal    NodeHasSufficientMemory          node/k3d-lab4-server-0           Node k3d-lab4-server-0 status is now: NodeHasSufficientMemory
+16m         Normal    NodeHasNoDiskPressure            node/k3d-lab4-server-0           Node k3d-lab4-server-0 status is now: NodeHasNoDiskPressure
+16m         Normal    NodeHasSufficientPID             node/k3d-lab4-server-0           Node k3d-lab4-server-0 status is now: NodeHasSufficientPID
+16m         Normal    NodeAllocatableEnforced          node/k3d-lab4-server-0           Updated Node Allocatable limit across pods
+16m         Normal    NodeReady                        node/k3d-lab4-server-0           Node k3d-lab4-server-0 status is now: NodeReady
+16m         Normal    NodePasswordValidationComplete   node/k3d-lab4-server-0           Deferred node password secret validation complete
+16m         Normal    RegisteredNode                   node/k3d-lab4-server-0           Node k3d-lab4-server-0 event: Registered Node k3d-lab4-server-0 in Controller
+16m         Normal    Synced                           node/k3d-lab4-server-0           Node synced successfully
+3m30s       Normal    Pulling                          pod/slow-app-7fb745c68f-wbnnr    Pulling image "busybox:1.36"
+3m30s       Normal    SuccessfulCreate                 replicaset/slow-app-7fb745c68f   Created pod: slow-app-7fb745c68f-wbnnr
+3m30s       Normal    ScalingReplicaSet                deployment/slow-app              Scaled up replica set slow-app-7fb745c68f from 0 to 1
+3m23s       Normal    Pulled                           pod/slow-app-7fb745c68f-wbnnr    Successfully pulled image "busybox:1.36" in 6.969s (6.969s including waiting). Image size: 1906887 bytes.
+30s         Warning   Unhealthy                        pod/slow-app-7fb745c68f-wbnnr    Liveness probe failed:
+30s         Normal    Killing                          pod/slow-app-7fb745c68f-wbnnr    Container app failed liveness probe, will be restarted
+0s          Normal    Created                          pod/slow-app-7fb745c68f-wbnnr    Container created
+0s          Normal    Started                          pod/slow-app-7fb745c68f-wbnnr    Container started
+0s          Normal    Pulled                           pod/slow-app-7fb745c68f-wbnnr    Container image "busybox:1.36" already present on machine and can be accessed by the pod
+Name:             slow-app-7fb745c68f-wbnnr
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             k3d-lab4-server-0/172.20.0.3
+Start Time:       Tue, 15 Dec 2026 21:34:29 +0300
+Labels:           app=probe-demo
+                  pod-template-hash=7fb745c68f
+Annotations:      <none>
+Status:           Running
+IP:               10.42.0.9
+IPs:
+  IP:           10.42.0.9
+Controlled By:  ReplicaSet/slow-app-7fb745c68f
+Containers:
+  app:
+    Container ID:  containerd://3b7ae7f5ed502e654d72ea43cf71d200ff98d4cf91bcef399a8a911b3c9648ca
+    Image:         busybox:1.36
+    Image ID:      docker.io/library/busybox@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      sh
+      -c
+      sleep 35 && touch /tmp/healthy && sleep 3600
+    State:          Running
+      Started:      Tue, 15 Dec 2026 21:37:59 +0300
+    Last State:     Terminated
+      Reason:       Error
+      Exit Code:    137
+      Started:      Tue, 15 Dec 2026 21:37:09 +0300
+      Finished:     Tue, 15 Dec 2026 21:37:59 +0300
+    Ready:          True
+    Restart Count:  4
+    Liveness:       exec [test -f /tmp/healthy] delay=10s timeout=1s period=5s successThreshold=1 failureThreshold=3
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-pc8lx (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-pc8lx:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                   From               Message
+  ----     ------     ----                  ----               -------
+  Normal   Scheduled  3m31s                 default-scheduler  Successfully assigned default/slow-app-7fb745c68f-wbnnr to k3d-lab4-server-0
+  Normal   Pulling    3m31s                 kubelet            spec.containers{app}: Pulling image "busybox:1.36"
+  Normal   Pulled     3m24s                 kubelet            spec.containers{app}: Successfully pulled image "busybox:1.36" in 6.969s (6.969s including waiting). Image size: 1906887 bytes.
+  Warning  Unhealthy  31s (x12 over 3m11s)  kubelet            spec.containers{app}: Liveness probe failed:
+  Normal   Killing    31s (x4 over 3m1s)    kubelet            spec.containers{app}: Container app failed liveness probe, will be restarted
+  Normal   Created    1s (x5 over 3m24s)    kubelet            spec.containers{app}: Container created
+  Normal   Started    1s (x5 over 3m24s)    kubelet            spec.containers{app}: Container started
+  Normal   Pulled     1s (x4 over 2m31s)    kubelet            spec.containers{app}: Container image "busybox:1.36" already present on machine and can be accessed by the pod
