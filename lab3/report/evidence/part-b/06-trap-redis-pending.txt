@@ -1,0 +1,69 @@
+=== docker node ls ===
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+4p8r0mrt5zc9iiwiqmvhbojve *   node1      Ready     Active         Leader           24.0.9
+pz021nz16va0qb5heojlfb1p1     node2      Ready     Active         Reachable        24.0.9
+0xc24kqpef53k04zs5pm9dwdr     node3      Ready     Active         Reachable        24.0.9
+ukz4sed0sc56cch37lx7nlrmy     node4      Ready     Active         Reachable        24.0.9
+ixeqexkru0pum0n4z98zs4uqv     node5      Ready     Active         Reachable        24.0.9
+6g6bpxr3lhk28gff165ztokge     node6      Ready     Active         Reachable        24.0.9
+
+=== node roles ===
+node1 role=Leader status=Ready
+node2 role=Reachable status=Ready
+node3 role=Reachable status=Ready
+node4 role=Reachable status=Ready
+node5 role=Reachable status=Ready
+node6 role=Reachable status=Ready
+
+=== docker service inspect shop_redis constraints ===
+
+ID:		fkgzzlmra89wh44y40vftsk80
+Name:		shop_redis
+Labels:
+ com.docker.stack.image=redis:7-alpine
+ com.docker.stack.namespace=shop
+Service Mode:	Replicated
+ Replicas:	1
+Placement:
+ Constraints:	[node.role == worker]
+UpdateConfig:
+ Parallelism:	1
+ On failure:	pause
+ Monitoring Period: 5s
+ Max failure ratio: 0
+ Update order:      stop-first
+RollbackConfig:
+ Parallelism:	1
+ On failure:	pause
+ Monitoring Period: 5s
+ Max failure ratio: 0
+ Rollback order:    stop-first
+ContainerSpec:
+ Image:		redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+Resources:
+Networks: shop_backend 
+Endpoint Mode:	vip
+
+
+=== Placement.Constraints raw ===
+{"Constraints":["node.role == worker"],"Platforms":[{"Architecture":"amd64","OS":"linux"},{"Architecture":"unknown","OS":"unknown"},{"OS":"linux"},{"Architecture":"unknown","OS":"unknown"},{"OS":"linux"},{"Architecture":"unknown","OS":"unknown"},{"Architecture":"arm64","OS":"linux"},{"Architecture":"unknown","OS":"unknown"},{"Architecture":"386","OS":"linux"},{"Architecture":"unknown","OS":"unknown"},{"Architecture":"ppc64le","OS":"linux"},{"Architecture":"unknown","OS":"unknown"},{"Architecture":"riscv64","OS":"linux"},{"Architecture":"unknown","OS":"unknown"},{"Architecture":"s390x","OS":"linux"},{"Architecture":"unknown","OS":"unknown"}]}
+
+=== docker service ps shop_redis --no-trunc ===
+ID                          NAME           IMAGE                                                                                    NODE      DESIRED STATE   CURRENT STATE            ERROR                                                                  PORTS
+jc1qxbg3t1h87tzb9uk7fh4cz   shop_redis.1   redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe             Running         Pending 22 seconds ago   "no suitable node (scheduling constraints not satisfied on 6 nodes)"   
+
+=== docker service ps shop_redis --no-trunc --format ===
+shop_redis.1  Running Pending 22 seconds ago "no suitable node (scheduling constraints not satisfied on 6 nodes)"
+
+=== original stack redis placement ===
+grep: /tmp/stack.yml: No such file or directory
+  redis:
+    image: redis:7-alpine
+    networks:
+      - backend
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == worker
+

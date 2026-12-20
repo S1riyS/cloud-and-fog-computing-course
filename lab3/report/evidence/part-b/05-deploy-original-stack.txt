@@ -1,0 +1,26 @@
+=== deploy original stack.yml ===
+Creating network shop_backend
+Creating service shop_redis
+Creating service shop_frontend
+Creating service shop_payment-processor
+
+=== docker stack services shop ===
+ID             NAME                     MODE         REPLICAS   IMAGE                       PORTS
+uqhmi50oty98   shop_frontend            replicated   3/3        yourrepo/flask-counter:v1   *:8080->5000/tcp
+k08sfz6do319   shop_payment-processor   replicated   2/2        yourrepo/payment-stub:v1    
+fkgzzlmra89w   shop_redis               replicated   0/1        redis:7-alpine              
+
+=== docker stack ps shop ===
+ID                          NAME                       IMAGE                                                                                    NODE      DESIRED STATE   CURRENT STATE            ERROR                                                                  PORTS
+u9oxckmc0gkycd6pckldys4zg   shop_frontend.1            yourrepo/flask-counter:v1                                                                node5     Running         Running 9 seconds ago                                                                           
+74kku4q94j75m9y0wneiogdq9   shop_frontend.2            yourrepo/flask-counter:v1                                                                node6     Running         Running 9 seconds ago                                                                           
+om3ylzjx4t643bo32y0pdx28f   shop_frontend.3            yourrepo/flask-counter:v1                                                                node4     Running         Running 9 seconds ago                                                                           
+0c1pgtardo7dwzzjpne4syvtt   shop_payment-processor.1   yourrepo/payment-stub:v1                                                                 node2     Running         Running 7 seconds ago                                                                           
+zo456gzx42toca0yofnvfr2wo   shop_payment-processor.2   yourrepo/payment-stub:v1                                                                 node1     Running         Running 7 seconds ago                                                                           
+jc1qxbg3t1h87tzb9uk7fh4cz   shop_redis.1               redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe             Running         Pending 15 seconds ago   "no suitable node (scheduling constraints not satisfied on 6 nodes)"   
+
+=== docker service ls ===
+ID             NAME                     MODE         REPLICAS   IMAGE                       PORTS
+uqhmi50oty98   shop_frontend            replicated   3/3        yourrepo/flask-counter:v1   *:8080->5000/tcp
+k08sfz6do319   shop_payment-processor   replicated   2/2        yourrepo/payment-stub:v1    
+fkgzzlmra89w   shop_redis               replicated   0/1        redis:7-alpine              

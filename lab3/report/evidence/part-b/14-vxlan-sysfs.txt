@@ -1,0 +1,18 @@
+=== node1 shop_backend vxlan sysfs ===
+ls: /sys/class/net/vxlan0: No such file or directory
+
+cat: can't open '/sys/class/net/vxlan0/uevent': No such file or directory
+
+
+=== node1 ingress vxlan sysfs ===
+cat: can't open '/sys/class/net/vxlan0/uevent': No such file or directory
+
+ls: /sys/class/net/vxlan0: No such file or directory
+
+=== node1 shop_backend vxlan0 link ===
+19: vxlan0@vxlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc noqueue master br0 state UNKNOWN 
+    link/ether 3a:df:a0:90:f9:e3 brd ff:ff:ff:ff:ff:ff
+
+=== node1 ingress vxlan0 link ===
+13: vxlan0@vxlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc noqueue master br0 state UNKNOWN 
+    link/ether be:ff:88:7b:42:68 brd ff:ff:ff:ff:ff:ff

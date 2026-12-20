@@ -1,0 +1,178 @@
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+# Warning: table ip filter is managed by iptables-nft, do not touch!
+table ip filter {
+	chain DOCKER-USER {
+		iifname "eth0" counter packets 1292105 bytes 1617114867 accept
+		iifname "eth1" counter packets 0 bytes 0 accept
+		iifname != "eth0" oifname "services1" tcp dport 3128 counter packets 0 bytes 0 accept
+		iifname != "eth0" oifname "services1" tcp dport 5555 counter packets 0 bytes 0 accept
+		iifname != "eth0" oifname "services1" tcp dport 53 counter packets 0 bytes 0 accept
+		iifname != "eth0" oifname "services1" meta l4proto tcp counter packets 0 bytes 0 reject
+	}
+
+	chain OUTPUT {
+		type filter hook output priority filter; policy accept;
+		oifname "services1" tcp dport 3128 counter packets 0 bytes 0 accept
+		oifname "services1" tcp dport 5555 counter packets 0 bytes 0 accept
+		oifname "services1" tcp dport 53 counter packets 0 bytes 0 accept
+		oifname "services1" meta l4proto tcp counter packets 0 bytes 0 reject
+	}
+
+	chain DOCKER {
+		iifname != "docker0" oifname "docker0" ip daddr 172.17.0.3 tcp dport 8080 counter packets 0 bytes 0 accept
+		iifname != "docker0" oifname "docker0" ip daddr 172.17.0.2 tcp dport 6443 counter packets 0 bytes 0 accept
+		iifname != "docker0" oifname "docker0" ip daddr 172.17.0.2 tcp dport 443 counter packets 0 bytes 0 accept
+		iifname != "docker0" oifname "docker0" ip daddr 172.17.0.2 tcp dport 80 counter packets 0 bytes 0 accept
+		iifname != "br-9ecbcb6a2b4b" oifname "br-9ecbcb6a2b4b" ip daddr 172.19.0.3 tcp dport 6443 counter packets 0 bytes 0 accept
+		iifname != "br-9838d7ce5b41" oifname "br-9838d7ce5b41" ip daddr 172.20.0.3 tcp dport 6443 counter packets 0 bytes 0 accept
+		iifname != "br-9838d7ce5b41" oifname "br-9838d7ce5b41" counter packets 0 bytes 0 drop
+		iifname != "br-9ecbcb6a2b4b" oifname "br-9ecbcb6a2b4b" counter packets 0 bytes 0 drop
+		iifname != "docker_gwbridge" oifname "docker_gwbridge" counter packets 0 bytes 0 drop
+		iifname != "br-d557a4c7ffc8" oifname "br-d557a4c7ffc8" counter packets 0 bytes 0 drop
+		iifname != "docker0" oifname "docker0" counter packets 0 bytes 0 drop
+	}
+
+	chain DOCKER-FORWARD {
+		counter packets 297107 bytes 2285371457 jump DOCKER-CT
+		counter packets 282771 bytes 2282504374 jump DOCKER-INTERNAL
+		counter packets 282771 bytes 2282504374 jump DOCKER-BRIDGE
+		iifname "br-9838d7ce5b41" counter packets 327 bytes 28387 accept
+		iifname "br-9ecbcb6a2b4b" counter packets 336 bytes 28860 accept
+		iifname "docker_gwbridge" oifname "docker_gwbridge" counter packets 0 bytes 0 drop
+		iifname "docker_gwbridge" oifname != "docker_gwbridge" counter packets 0 bytes 0 accept
+		iifname "br-d557a4c7ffc8" counter packets 0 bytes 0 accept
+		iifname "docker0" counter packets 78327 bytes 4224780 accept
+	}
+
+	chain DOCKER-BRIDGE {
+		oifname "br-9838d7ce5b41" counter packets 41 bytes 2611 jump DOCKER
+		oifname "br-9ecbcb6a2b4b" counter packets 28 bytes 1680 jump DOCKER
+		oifname "docker_gwbridge" counter packets 0 bytes 0 jump DOCKER
+		oifname "br-d557a4c7ffc8" counter packets 0 bytes 0 jump DOCKER
+		oifname "docker0" counter packets 16 bytes 640 jump DOCKER
+	}
+
+	chain DOCKER-CT {
+		oifname "br-9838d7ce5b41" ct state related,established# Warning: table ip6 filter is managed by iptables-nft, do not touch!
+ counter packets 13884 bytes 2708710 accept
+		oifname "br-9ecbcb6a2b4b" ct state related,established counter packets 346 bytes 137403 accept
+		oifname "docker_gwbridge" ct state related,established counter packets 0 bytes 0 accept
+		oifname "br-d557a4c7ffc8" ct state related,established counter packets 0 bytes 0 accept
+		oifname "docker0" ct state related,established counter packets 106 bytes 20970 accept
+	}
+
+	chain DOCKER-INTERNAL {
+	}
+
+	chain FORWARD {
+		type filter hook forward priority filter; policy accept;
+		counter packets 1589212 bytes 3902486324 jump DOCKER-USER
+		counter packets 297107 bytes 2285371457 jump DOCKER-FORWARD
+	}
+}
+table ip6 filter {
+	chain DOCKER-USER {
+		iifname "eth0" counter packets 0 bytes 0 accept
+		iifname "eth1" counter packets 0 bytes 0 accept
+		iifname != "eth0" oifname "services1" tcp dport 3128 counter packets 0 bytes 0 accept
+		iifname != "eth0" oifname "services1" tcp dport 5555 counter packets 0 bytes 0 accept
+		iifname != "eth0" oifname "services1" tcp dport 53 counter packets 0 bytes 0 accept
+		iifname != "eth0" oifname "services1" meta l4proto tcp counter packets 0 bytes 0 # Warning: table ip nat is managed by iptables-nft, do not touch!
+reject
+	}
+
+	chain OUTPUT {
+		type filter hook output priority filter; policy accept;
+		oifname "services1" tcp dport 3128 counter packets 0 bytes 0 accept
+		oifname "services1" tcp dport 5555 counter packets 0 bytes 0 accept
+		oifname "services1" tcp dport 53 counter packets 0 bytes 0 accept
+		oifname "services1" meta l4proto tcp counter packets 0 bytes 0 reject
+	}
+
+	chain DOCKER {
+	}
+
+	chain DOCKER-FORWARD {
+		counter packets 0 bytes 0 jump DOCKER-CT
+		counter packets 0 bytes 0 jump DOCKER-INTERNAL
+		counter packets 0 bytes 0 jump DOCKER-BRIDGE
+	}
+
+	chain DOCKER-BRIDGE {
+	}
+
+	chain DOCKER-CT {
+	}
+
+	chain DOCKER-INTERNAL {
+	}
+
+	chain FORWARD {
+		type filter hook forward priority filter; policy accept;
+		counter packets 0 bytes 0 jump DOCKER-USER
+		counter packets 0 bytes 0 jump DOCKER-FORWARD
+	}
+}
+table ip nat {
+	chain DOCKER {
+		tcp dport 56676 counter packets 0 bytes 0 dnat to 172.20.0.3:6443
+		tcp dport 56407 counter packets 0 bytes 0 dnat to 172.19.0.3:6443
+		ip daddr 127.0.0.1 tcp dport 9080 counter packets 0 bytes 0 dnat to 172.17.0.2:80
+		ip daddr 127.0.0.1 tcp dport 9443 counter packets 0 bytes 0 dnat to 172.17.0.2:443
+		ip daddr 127.0.0.1 tcp dport 6443 counter packets 0 bytes 0 dnat to 172.17.0.2:6443
+		tcp dport 18080 counter packets 2 bytes 120 dnat to 172.17.0.3:8080
+	}
+
+	chain PREROUTING {
+		type nat hook prerouting priority dstnat; policy accept;
+		fib daddr type local counter packets 1 bytes 328 jump DOCKER
+	}
+
+	chain OUTPUT {
+		type nat hook output priority -100; policy accept;
+		fib daddr type local counter packets 2 bytes 120 jump DOCKER
+	}
+
+	chain POSTROUTING {
+		type nat hook postrouting priority srcnat; policy accept;
+		oifname "docker0" fib saddr type local counter packets 515 bytes 30900 masquerade
+		oifname != "docker0" ip saddr 172.17.0.0/16 counter packets 165 bytes 9873 masquerade
+		oifname "br-d557a4c7ffc8" fib saddr type local counter packets 1 bytes 40 masquerade
+		oifname != "br-d557a4c7ffc8" ip saddr 192.168.49.0/24 counter packets 0 bytes 0 masquerade
+		oifname "docker_gwbridge" fib saddr type local counter packets 1 bytes 40 masquerade
+		oifname != "docker_gwbridge" ip saddr 172.18.0.0/16 counter packets 0 bytes 0 masquerade
+		oifname "br-9ecbcb6a2b4b" fib saddr type local counter packets 1 bytes 40 masquerade
+		oifname != "br-9ecbcb6a2b4b" ip saddr 172.19.0.0/16 counter packets 24 bytes 1440 masquerade
+		oifname "br-9838d7ce5b41" fib saddr type local counter packets 13 bytes 760 masquerade
+		oifname != "br-9838d7ce5b41" ip saddr 172.20.0.0/16 counter packets 18 bytes 1080 masquerade
+		ip saddr 172.20.0.3 ip daddr 172.20.0.3 tcp dport 6443 counter packets 0 bytes 0 masquerade
+		ip saddr 172.19.0.3 ip daddr 172.19.0.3 tcp dport 6443 counter packets 0 bytes 0 masquerade
+		ip saddr 172.17.0.2 ip daddr 172.17.0.2 tcp dport 80 counter packets 0 bytes 0 masquerade
+		ip saddr 172.17.0.2 ip daddr 172.17.0.2 tcp dport 443 counter packets 0 bytes 0 masquerade
+		ip saddr 172.17.0.2 ip daddr 172.17.0.2 tcp dport 6443 counter packets 0 bytes 0 masquerade
+		ip saddr 172.17.0.3 ip daddr 172.17.0.3 tcp dport 8080 counter packets 0 bytes 0 masquerade
+	}
+}
+# Warning: table ip6 nat is managed by iptables-nft, do not touch!
+table ip6 nat {
+	chain DOCKER {
+	}
+
+	chain PREROUTING {
+		type nat hook prerouting priority dstnat; policy accept;
+		fib daddr type local counter packets 0 bytes 0 jump DOCKER
+	}
+
+	chain OUTPUT {
+		type nat hook output priority -100; policy accept;
+		fib daddr type local counter packets 0 bytes 0 jump DOCKER
+	}
+}
+table ip raw {
+	chain PREROUTING {
+		type filter hook prerouting priority raw; policy accept;
+		iifname != "lo" ip daddr 127.0.0.1 tcp dport 9080 counter packets 0 bytes 0 drop
+		iifname != "lo" ip daddr 127.0.0.1 tcp dport 9443 counter packets 0 bytes 0 drop
+		iifname != "lo" ip daddr 127.0.0.1 tcp dport 6443 counter packets 0 bytes 0 drop
+	}
+}

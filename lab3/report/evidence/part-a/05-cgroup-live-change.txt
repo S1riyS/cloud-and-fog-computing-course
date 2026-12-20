@@ -1,0 +1,109 @@
+container pid=60572 id=b9183e7c368d1b0d7aa93b47592316ac33c09715d5e11a62cccf1731f0ef940d
+cgroup=/sys/fs/cgroup/docker/b9183e7c368d1b0d7aa93b47592316ac33c09715d5e11a62cccf1731f0ef940d
+goal: change limits by writing cgroup files, without docker update and without recreating the container
+
+=== BEFORE: docker inspect HostConfig (should stay unchanged after live write) ===
+Memory=134217728 NanoCpus=500000000 PidsLimit=64 StartedAt=2026-12-20T13:50:10.479985926Z Pid=60572
+
+=== BEFORE: VM cgroup files ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+memory.max=134217728
+cpu.max=50000 100000
+pids.max=64
+memory.current=4870144
+cpu.stat=
+usage_usec 76517
+user_usec 48216
+system_usec 28301
+nice_usec 0
+nr_periods 9
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+
+=== BEFORE: inside container ===
+memory.max=134217728
+cpu.max=50000 100000
+pids.max=64
+memory.current=13852672
+
+=== LIVE WRITE on VM ===
+echo 67108864 > /sys/fs/cgroup/docker/b9183e7c368d1b0d7aa93b47592316ac33c09715d5e11a62cccf1731f0ef940d/memory.max
+echo 20000 100000 > /sys/fs/cgroup/docker/b9183e7c368d1b0d7aa93b47592316ac33c09715d5e11a62cccf1731f0ef940d/cpu.max
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+write_done
+memory.max=67108864
+cpu.max=20000 100000
+
+=== AFTER: VM cgroup files ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+memory.max=67108864
+cpu.max=20000 100000
+pids.max=64
+memory.current=5181440
+
+=== AFTER: inside container ===
+memory.max=67108864
+cpu.max=20000 100000
+pids.max=64
+memory.current=7434240
+
+=== AFTER: docker inspect HostConfig still old values, same PID, container not recreated ===
+Memory=134217728 NanoCpus=500000000 PidsLimit=64 StartedAt=2026-12-20T13:50:10.479985926Z Pid=60572 Status=running
+
+=== functional check: allocate 80MiB inside container, above new 64MiB memory.max ===
+allocated=83886080
+alloc_exit=0
+
+=== container still running after child OOM? ===
+Status=running Pid=60572 OOMKilled=false
+
+=== memory.events after allocation attempt ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+low 0
+high 0
+max 704
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
+
+=== functional check: CPU busy loop ~2s under cpu.max=20000 100000 ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+cpu.stat_before=
+usage_usec 426727
+user_usec 83877
+system_usec 342850
+nice_usec 0
+nr_periods 30
+nr_throttled 17
+throttled_usec 1043297
+nr_bursts 0
+burst_usec 0
+loops=8458699
+=== cpu.stat after busy loop ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+usage_usec 667622
+user_usec 324772
+system_usec 342850
+nice_usec 0
+nr_periods 43
+nr_throttled 29
+throttled_usec 1960218
+nr_bursts 0
+burst_usec 0
+
+=== inside cpu.stat after busy loop ===
+usage_usec 678601
+user_usec 335728
+system_usec 342872
+nice_usec 0
+nr_periods 44
+nr_throttled 29
+throttled_usec 1960218
+nr_bursts 0
+burst_usec 0
+
+=== HTTP still answers after live limit change ===
+lab3-part-a-ok

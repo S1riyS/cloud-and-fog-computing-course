@@ -1,0 +1,204 @@
+=== docker network ls ===
+NETWORK ID     NAME              DRIVER    SCOPE
+db6a16bba606   bridge            bridge    local
+586c834ef8c7   docker_gwbridge   bridge    local
+cf2fddae1fa1   host              host      local
+t5fs9rfrsmkc   ingress           overlay   swarm
+a51f8e264be4   none              null      local
+w40jeaidmose   shop_backend      overlay   swarm
+
+=== inspect shop_backend ===
+[
+    {
+        "Name": "shop_backend",
+        "Id": "w40jeaidmose00qvo1rur8x2s",
+        "Created": "2026-12-20T14:16:23.20005468Z",
+        "Scope": "swarm",
+        "Driver": "overlay",
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "10.0.1.0/24",
+                    "Gateway": "10.0.1.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Containers": {
+            "eb1254e5a3ceb6d7af0da1cb8b3d347a7d0875924dfc220a6c5dc51b630155a3": {
+                "Name": "shop_payment-processor.2.zo456gzx42toca0yofnvfr2wo",
+                "EndpointID": "c15947b56550266fea3a1fceeb079e7c22488ab67b4de72efbdc93f2bde4077d",
+                "MacAddress": "02:42:0a:00:01:0c",
+                "IPv4Address": "10.0.1.12/24",
+                "IPv6Address": ""
+            },
+            "lb-shop_backend": {
+                "Name": "shop_backend-endpoint",
+                "EndpointID": "8e4e1ccc774be0ff5dfc33247cf6de3e4be6ad6798907e59e6e8ef77604e06d8",
+                "MacAddress": "02:42:0a:00:01:0e",
+                "IPv4Address": "10.0.1.14/24",
+                "IPv6Address": ""
+            }
+        },
+        "Options": {
+            "com.docker.network.driver.overlay.vxlanid_list": "4097"
+        },
+        "Labels": {
+            "com.docker.stack.namespace": "shop"
+        },
+        "Peers": [
+            {
+                "Name": "4fb08c023398",
+                "IP": "172.21.0.7"
+            },
+            {
+                "Name": "00b546b167d4",
+                "IP": "172.21.0.6"
+            },
+            {
+                "Name": "27a6c600ed56",
+                "IP": "172.21.0.5"
+            },
+            {
+                "Name": "1b8940255d5a",
+                "IP": "172.21.0.2"
+            },
+            {
+                "Name": "de5a33fbba46",
+                "IP": "172.21.0.3"
+            },
+            {
+                "Name": "e7e7d5359c65",
+                "IP": "172.21.0.4"
+            }
+        ]
+    }
+]
+
+=== inspect ingress ===
+[
+    {
+        "Name": "ingress",
+        "Id": "t5fs9rfrsmkc9a1lesoimt288",
+        "Created": "2026-12-20T14:15:25.342619208Z",
+        "Scope": "swarm",
+        "Driver": "overlay",
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "10.0.0.0/24",
+                    "Gateway": "10.0.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": true,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Containers": {
+            "ingress-sbox": {
+                "Name": "ingress-endpoint",
+                "EndpointID": "4b9077adba1f34baf4989a852339a9d178ee87da05783c965e242a4e301afcf5",
+                "MacAddress": "02:42:0a:00:00:02",
+                "IPv4Address": "10.0.0.2/24",
+                "IPv6Address": ""
+            }
+        },
+        "Options": {
+            "com.docker.network.driver.overlay.vxlanid_list": "4096"
+        },
+        "Labels": {},
+        "Peers": [
+            {
+                "Name": "1b8940255d5a",
+                "IP": "172.21.0.2"
+            },
+            {
+                "Name": "de5a33fbba46",
+                "IP": "172.21.0.3"
+            },
+            {
+                "Name": "e7e7d5359c65",
+                "IP": "172.21.0.4"
+            },
+            {
+                "Name": "27a6c600ed56",
+                "IP": "172.21.0.5"
+            },
+            {
+                "Name": "00b546b167d4",
+                "IP": "172.21.0.6"
+            },
+            {
+                "Name": "4fb08c023398",
+                "IP": "172.21.0.7"
+            }
+        ]
+    }
+]
+
+=== inspect docker_gwbridge ===
+[
+    {
+        "Name": "docker_gwbridge",
+        "Id": "586c834ef8c7170c3bc50abc37eafc608675f85fd04bb801a59580cee381ad97",
+        "Created": "2026-12-20T14:15:25.407464667Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.18.0.0/16",
+                    "Gateway": "172.18.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Containers": {
+            "eb1254e5a3ceb6d7af0da1cb8b3d347a7d0875924dfc220a6c5dc51b630155a3": {
+                "Name": "gateway_764c6bac4801",
+                "EndpointID": "cf5a438b740565cb5982242f7d500c2cd28105d69b79c5229b7b755354e990ca",
+                "MacAddress": "02:42:ac:12:00:03",
+                "IPv4Address": "172.18.0.3/16",
+                "IPv6Address": ""
+            },
+            "ingress-sbox": {
+                "Name": "gateway_ingress-sbox",
+                "EndpointID": "802ca2100ef822e367dba6b8614e31d850417c32e5d90158d1ca3f584f39b196",
+                "MacAddress": "02:42:ac:12:00:02",
+                "IPv4Address": "172.18.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Options": {
+            "com.docker.network.bridge.enable_icc": "false",
+            "com.docker.network.bridge.enable_ip_masquerade": "true",
+            "com.docker.network.bridge.name": "docker_gwbridge"
+        },
+        "Labels": {}
+    }
+]

@@ -1,0 +1,310 @@
+=== C1: topology has 0 workers; fail manager node3 which hosts the only redis replica ===
+=== tasks on node3 before stop ===
+ID                          NAME           IMAGE                                                                                    NODE      DESIRED STATE   CURRENT STATE           ERROR     PORTS
+jbtcsk298d4u8gu3tg8naw9dh   shop_redis.1   redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe   node3     Running         Running 8 minutes ago             
+
+=== redis ping from a frontend replica before failure ===
+frontend cid=27c0590ead3d on lab3-node5
+PING redis (10.0.1.2): 56 data bytes
+64 bytes from 10.0.1.2: seq=0 ttl=64 time=0.206 ms
+64 bytes from 10.0.1.2: seq=1 ttl=64 time=0.060 ms
+
+--- redis ping statistics ---
+2 packets transmitted, 2 packets received, 0% packet loss
+round-trip min/avg/max = 0.060/0.133/0.206 ms
+
+=== stop lab3-node3 at 2026-12-20T14:25:14Z epoch=1797776714.43998 ===
+lab3-node3
+stop_exit=0
+
+----- t+1.931s poll 1 -----
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+4p8r0mrt5zc9iiwiqmvhbojve *   node1      Ready     Active         Leader           24.0.9
+pz021nz16va0qb5heojlfb1p1     node2      Ready     Active         Reachable        24.0.9
+0xc24kqpef53k04zs5pm9dwdr     node3      Ready     Active         Unreachable      24.0.9
+ukz4sed0sc56cch37lx7nlrmy     node4      Ready     Active         Reachable        24.0.9
+ixeqexkru0pum0n4z98zs4uqv     node5      Ready     Active         Reachable        24.0.9
+6g6bpxr3lhk28gff165ztokge     node6      Ready     Active         Reachable        24.0.9
+
+ID                          NAME               IMAGE                                                                                    NODE      DESIRED STATE   CURRENT STATE            ERROR     PORTS
+jbtcsk298d4u8gu3tg8naw9dh   shop_redis.1       redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe   node3     Running         Running 8 minutes ago              
+jc1qxbg3t1h87tzb9uk7fh4cz    \_ shop_redis.1   redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe             Shutdown        Shutdown 8 minutes ago             
+
+ID             NAME                     MODE         REPLICAS   IMAGE                       PORTS
+uqhmi50oty98   shop_frontend            replicated   3/3        yourrepo/flask-counter:v1   *:8080->5000/tcp
+k08sfz6do319   shop_payment-processor   replicated   2/2        yourrepo/payment-stub:v1    
+fkgzzlmra89w   shop_redis               replicated   1/1        redis:7-alpine              
+
+node3_status=ready
+redis_desired_running=node3 Running 8 minutes ago
+----- t+3.252s poll 2 -----
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+4p8r0mrt5zc9iiwiqmvhbojve *   node1      Ready     Active         Leader           24.0.9
+pz021nz16va0qb5heojlfb1p1     node2      Ready     Active         Reachable        24.0.9
+0xc24kqpef53k04zs5pm9dwdr     node3      Ready     Active         Unreachable      24.0.9
+ukz4sed0sc56cch37lx7nlrmy     node4      Ready     Active         Reachable        24.0.9
+ixeqexkru0pum0n4z98zs4uqv     node5      Ready     Active         Reachable        24.0.9
+6g6bpxr3lhk28gff165ztokge     node6      Ready     Active         Reachable        24.0.9
+
+ID                          NAME               IMAGE                                                                                    NODE      DESIRED STATE   CURRENT STATE            ERROR     PORTS
+jbtcsk298d4u8gu3tg8naw9dh   shop_redis.1       redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe   node3     Running         Running 8 minutes ago              
+jc1qxbg3t1h87tzb9uk7fh4cz    \_ shop_redis.1   redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe             Shutdown        Shutdown 8 minutes ago             
+
+ID             NAME                     MODE         REPLICAS   IMAGE                       PORTS
+uqhmi50oty98   shop_frontend            replicated   3/3        yourrepo/flask-counter:v1   *:8080->5000/tcp
+k08sfz6do319   shop_payment-processor   replicated   2/2        yourrepo/payment-stub:v1    
+fkgzzlmra89w   shop_redis               replicated   1/1        redis:7-alpine              
+
+node3_status=ready
+redis_desired_running=node3 Running 8 minutes ago
+----- t+4.57s poll 3 -----
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+4p8r0mrt5zc9iiwiqmvhbojve *   node1      Ready     Active         Leader           24.0.9
+pz021nz16va0qb5heojlfb1p1     node2      Ready     Active         Reachable        24.0.9
+0xc24kqpef53k04zs5pm9dwdr     node3      Ready     Active         Unreachable      24.0.9
+ukz4sed0sc56cch37lx7nlrmy     node4      Ready     Active         Reachable        24.0.9
+ixeqexkru0pum0n4z98zs4uqv     node5      Ready     Active         Reachable        24.0.9
+6g6bpxr3lhk28gff165ztokge     node6      Ready     Active         Reachable        24.0.9
+
+ID                          NAME               IMAGE                                                                                    NODE      DESIRED STATE   CURRENT STATE            ERROR     PORTS
+jbtcsk298d4u8gu3tg8naw9dh   shop_redis.1       redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe   node3     Running         Running 8 minutes ago              
+jc1qxbg3t1h87tzb9uk7fh4cz    \_ shop_redis.1   redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe             Shutdown        Shutdown 8 minutes ago             
+
+ID             NAME                     MODE         REPLICAS   IMAGE                       PORTS
+uqhmi50oty98   shop_frontend            replicated   3/3        yourrepo/flask-counter:v1   *:8080->5000/tcp
+k08sfz6do319   shop_payment-processor   replicated   2/2        yourrepo/payment-stub:v1    
+fkgzzlmra89w   shop_redis               replicated   1/1        redis:7-alpine              
+
+node3_status=ready
+redis_desired_running=node3 Running 8 minutes ago
+----- t+5.889s poll 4 -----
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+4p8r0mrt5zc9iiwiqmvhbojve *   node1      Ready     Active         Leader           24.0.9
+pz021nz16va0qb5heojlfb1p1     node2      Ready     Active         Reachable        24.0.9
+0xc24kqpef53k04zs5pm9dwdr     node3      Ready     Active         Unreachable      24.0.9
+ukz4sed0sc56cch37lx7nlrmy     node4      Ready     Active         Reachable        24.0.9
+ixeqexkru0pum0n4z98zs4uqv     node5      Ready     Active         Reachable        24.0.9
+6g6bpxr3lhk28gff165ztokge     node6      Ready     Active         Reachable        24.0.9
+
+ID                          NAME               IMAGE                                                                                    NODE      DESIRED STATE   CURRENT STATE            ERROR     PORTS
+jbtcsk298d4u8gu3tg8naw9dh   shop_redis.1       redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe   node3     Running         Running 8 minutes ago              
+jc1qxbg3t1h87tzb9uk7fh4cz    \_ shop_redis.1   redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe             Shutdown        Shutdown 8 minutes ago             
+
+ID             NAME                     MODE         REPLICAS   IMAGE                       PORTS
+uqhmi50oty98   shop_frontend            replicated   3/3        yourrepo/flask-counter:v1   *:8080->5000/tcp
+k08sfz6do319   shop_payment-processor   replicated   2/2        yourrepo/payment-stub:v1    
+fkgzzlmra89w   shop_redis               replicated   1/1        redis:7-alpine              
+
+node3_status=ready
+redis_desired_running=node3 Running 8 minutes ago
+----- t+7.221s poll 5 -----
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+4p8r0mrt5zc9iiwiqmvhbojve *   node1      Ready     Active         Leader           24.0.9
+pz021nz16va0qb5heojlfb1p1     node2      Ready     Active         Reachable        24.0.9
+0xc24kqpef53k04zs5pm9dwdr     node3      Ready     Active         Unreachable      24.0.9
+ukz4sed0sc56cch37lx7nlrmy     node4      Ready     Active         Reachable        24.0.9
+ixeqexkru0pum0n4z98zs4uqv     node5      Ready     Active         Reachable        24.0.9
+6g6bpxr3lhk28gff165ztokge     node6      Ready     Active         Reachable        24.0.9
+
+ID                          NAME               IMAGE                                                                                    NODE      DESIRED STATE   CURRENT STATE            ERROR     PORTS
+jbtcsk298d4u8gu3tg8naw9dh   shop_redis.1       redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe   node3     Running         Running 8 minutes ago              
+jc1qxbg3t1h87tzb9uk7fh4cz    \_ shop_redis.1   redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe             Shutdown        Shutdown 8 minutes ago             
+
+ID             NAME                     MODE         REPLICAS   IMAGE                       PORTS
+uqhmi50oty98   shop_frontend            replicated   3/3        yourrepo/flask-counter:v1   *:8080->5000/tcp
+k08sfz6do319   shop_payment-processor   replicated   2/2        yourrepo/payment-stub:v1    
+fkgzzlmra89w   shop_redis               replicated   1/1        redis:7-alpine              
+
+node3_status=ready
+redis_desired_running=node3 Running 8 minutes ago
+----- t+8.546s poll 6 -----
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+4p8r0mrt5zc9iiwiqmvhbojve *   node1      Ready     Active         Leader           24.0.9
+pz021nz16va0qb5heojlfb1p1     node2      Ready     Active         Reachable        24.0.9
+0xc24kqpef53k04zs5pm9dwdr     node3      Ready     Active         Unreachable      24.0.9
+ukz4sed0sc56cch37lx7nlrmy     node4      Ready     Active         Reachable        24.0.9
+ixeqexkru0pum0n4z98zs4uqv     node5      Ready     Active         Reachable        24.0.9
+6g6bpxr3lhk28gff165ztokge     node6      Ready     Active         Reachable        24.0.9
+
+ID                          NAME               IMAGE                                                                                    NODE      DESIRED STATE   CURRENT STATE            ERROR     PORTS
+jbtcsk298d4u8gu3tg8naw9dh   shop_redis.1       redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe   node3     Running         Running 8 minutes ago              
+jc1qxbg3t1h87tzb9uk7fh4cz    \_ shop_redis.1   redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe             Shutdown        Shutdown 8 minutes ago             
+
+ID             NAME                     MODE         REPLICAS   IMAGE                       PORTS
+uqhmi50oty98   shop_frontend            replicated   3/3        yourrepo/flask-counter:v1   *:8080->5000/tcp
+k08sfz6do319   shop_payment-processor   replicated   2/2        yourrepo/payment-stub:v1    
+fkgzzlmra89w   shop_redis               replicated   1/1        redis:7-alpine              
+
+node3_status=ready
+redis_desired_running=node3 Running 8 minutes ago
+----- t+9.869s poll 7 -----
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+4p8r0mrt5zc9iiwiqmvhbojve *   node1      Ready     Active         Leader           24.0.9
+pz021nz16va0qb5heojlfb1p1     node2      Ready     Active         Reachable        24.0.9
+0xc24kqpef53k04zs5pm9dwdr     node3      Ready     Active         Unreachable      24.0.9
+ukz4sed0sc56cch37lx7nlrmy     node4      Ready     Active         Reachable        24.0.9
+ixeqexkru0pum0n4z98zs4uqv     node5      Ready     Active         Reachable        24.0.9
+6g6bpxr3lhk28gff165ztokge     node6      Ready     Active         Reachable        24.0.9
+
+ID                          NAME               IMAGE                                                                                    NODE      DESIRED STATE   CURRENT STATE            ERROR     PORTS
+jbtcsk298d4u8gu3tg8naw9dh   shop_redis.1       redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe   node3     Running         Running 8 minutes ago              
+jc1qxbg3t1h87tzb9uk7fh4cz    \_ shop_redis.1   redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe             Shutdown        Shutdown 8 minutes ago             
+
+ID             NAME                     MODE         REPLICAS   IMAGE                       PORTS
+uqhmi50oty98   shop_frontend            replicated   3/3        yourrepo/flask-counter:v1   *:8080->5000/tcp
+k08sfz6do319   shop_payment-processor   replicated   2/2        yourrepo/payment-stub:v1    
+fkgzzlmra89w   shop_redis               replicated   1/1        redis:7-alpine              
+
+node3_status=ready
+redis_desired_running=node3 Running 8 minutes ago
+----- t+11.185s poll 8 -----
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+4p8r0mrt5zc9iiwiqmvhbojve *   node1      Ready     Active         Leader           24.0.9
+pz021nz16va0qb5heojlfb1p1     node2      Ready     Active         Reachable        24.0.9
+0xc24kqpef53k04zs5pm9dwdr     node3      Down      Active         Unreachable      24.0.9
+ukz4sed0sc56cch37lx7nlrmy     node4      Ready     Active         Reachable        24.0.9
+ixeqexkru0pum0n4z98zs4uqv     node5      Ready     Active         Reachable        24.0.9
+6g6bpxr3lhk28gff165ztokge     node6      Ready     Active         Reachable        24.0.9
+
+ID                          NAME               IMAGE                                                                                    NODE      DESIRED STATE   CURRENT STATE                      ERROR     PORTS
+icqadfmnndcasifhd7xaea3fj   shop_redis.1       redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe   node4     Ready           Preparing less than a second ago             
+jbtcsk298d4u8gu3tg8naw9dh    \_ shop_redis.1   redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe   node3     Shutdown        Running 8 minutes ago                        
+jc1qxbg3t1h87tzb9uk7fh4cz    \_ shop_redis.1   redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe             Shutdown        Shutdown 8 minutes ago                       
+
+ID             NAME                     MODE         REPLICAS   IMAGE                       PORTS
+uqhmi50oty98   shop_frontend            replicated   3/3        yourrepo/flask-counter:v1   *:8080->5000/tcp
+k08sfz6do319   shop_payment-processor   replicated   2/2        yourrepo/payment-stub:v1    
+fkgzzlmra89w   shop_redis               replicated   1/1        redis:7-alpine              
+
+node3_status=down
+EVENT node3 left ready at t+11.185s status=down
+redis_desired_running=
+----- t+12.5s poll 9 -----
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+4p8r0mrt5zc9iiwiqmvhbojve *   node1      Ready     Active         Leader           24.0.9
+pz021nz16va0qb5heojlfb1p1     node2      Ready     Active         Reachable        24.0.9
+0xc24kqpef53k04zs5pm9dwdr     node3      Down      Active         Unreachable      24.0.9
+ukz4sed0sc56cch37lx7nlrmy     node4      Ready     Active         Reachable        24.0.9
+ixeqexkru0pum0n4z98zs4uqv     node5      Ready     Active         Reachable        24.0.9
+6g6bpxr3lhk28gff165ztokge     node6      Ready     Active         Reachable        24.0.9
+
+ID                          NAME               IMAGE                                                                                    NODE      DESIRED STATE   CURRENT STATE            ERROR     PORTS
+icqadfmnndcasifhd7xaea3fj   shop_redis.1       redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe   node4     Ready           Preparing 1 second ago             
+jbtcsk298d4u8gu3tg8naw9dh    \_ shop_redis.1   redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe   node3     Shutdown        Running 8 minutes ago              
+jc1qxbg3t1h87tzb9uk7fh4cz    \_ shop_redis.1   redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe             Shutdown        Shutdown 8 minutes ago             
+
+ID             NAME                     MODE         REPLICAS   IMAGE                       PORTS
+uqhmi50oty98   shop_frontend            replicated   3/3        yourrepo/flask-counter:v1   *:8080->5000/tcp
+k08sfz6do319   shop_payment-processor   replicated   2/2        yourrepo/payment-stub:v1    
+fkgzzlmra89w   shop_redis               replicated   1/1        redis:7-alpine              
+
+node3_status=down
+redis_desired_running=
+----- t+13.829s poll 10 -----
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+4p8r0mrt5zc9iiwiqmvhbojve *   node1      Ready     Active         Leader           24.0.9
+pz021nz16va0qb5heojlfb1p1     node2      Ready     Active         Reachable        24.0.9
+0xc24kqpef53k04zs5pm9dwdr     node3      Down      Active         Unreachable      24.0.9
+ukz4sed0sc56cch37lx7nlrmy     node4      Ready     Active         Reachable        24.0.9
+ixeqexkru0pum0n4z98zs4uqv     node5      Ready     Active         Reachable        24.0.9
+6g6bpxr3lhk28gff165ztokge     node6      Ready     Active         Reachable        24.0.9
+
+ID                          NAME               IMAGE                                                                                    NODE      DESIRED STATE   CURRENT STATE                  ERROR     PORTS
+icqadfmnndcasifhd7xaea3fj   shop_redis.1       redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe   node4     Ready           Ready less than a second ago             
+jbtcsk298d4u8gu3tg8naw9dh    \_ shop_redis.1   redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe   node3     Shutdown        Running 8 minutes ago                    
+jc1qxbg3t1h87tzb9uk7fh4cz    \_ shop_redis.1   redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe             Shutdown        Shutdown 8 minutes ago                   
+
+ID             NAME                     MODE         REPLICAS   IMAGE                       PORTS
+uqhmi50oty98   shop_frontend            replicated   3/3        yourrepo/flask-counter:v1   *:8080->5000/tcp
+k08sfz6do319   shop_payment-processor   replicated   2/2        yourrepo/payment-stub:v1    
+fkgzzlmra89w   shop_redis               replicated   1/1        redis:7-alpine              
+
+node3_status=down
+redis_desired_running=
+----- t+15.146s poll 11 -----
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+4p8r0mrt5zc9iiwiqmvhbojve *   node1      Ready     Active         Leader           24.0.9
+pz021nz16va0qb5heojlfb1p1     node2      Ready     Active         Reachable        24.0.9
+0xc24kqpef53k04zs5pm9dwdr     node3      Down      Active         Unreachable      24.0.9
+ukz4sed0sc56cch37lx7nlrmy     node4      Ready     Active         Reachable        24.0.9
+ixeqexkru0pum0n4z98zs4uqv     node5      Ready     Active         Reachable        24.0.9
+6g6bpxr3lhk28gff165ztokge     node6      Ready     Active         Reachable        24.0.9
+
+ID                          NAME               IMAGE                                                                                    NODE      DESIRED STATE   CURRENT STATE            ERROR     PORTS
+icqadfmnndcasifhd7xaea3fj   shop_redis.1       redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe   node4     Ready           Ready 1 second ago                 
+jbtcsk298d4u8gu3tg8naw9dh    \_ shop_redis.1   redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe   node3     Shutdown        Running 8 minutes ago              
+jc1qxbg3t1h87tzb9uk7fh4cz    \_ shop_redis.1   redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe             Shutdown        Shutdown 8 minutes ago             
+
+ID             NAME                     MODE         REPLICAS   IMAGE                       PORTS
+uqhmi50oty98   shop_frontend            replicated   3/3        yourrepo/flask-counter:v1   *:8080->5000/tcp
+k08sfz6do319   shop_payment-processor   replicated   2/2        yourrepo/payment-stub:v1    
+fkgzzlmra89w   shop_redis               replicated   1/1        redis:7-alpine              
+
+node3_status=down
+redis_desired_running=
+----- t+16.464s poll 12 -----
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+4p8r0mrt5zc9iiwiqmvhbojve *   node1      Ready     Active         Leader           24.0.9
+pz021nz16va0qb5heojlfb1p1     node2      Ready     Active         Reachable        24.0.9
+0xc24kqpef53k04zs5pm9dwdr     node3      Down      Active         Unreachable      24.0.9
+ukz4sed0sc56cch37lx7nlrmy     node4      Ready     Active         Reachable        24.0.9
+ixeqexkru0pum0n4z98zs4uqv     node5      Ready     Active         Reachable        24.0.9
+6g6bpxr3lhk28gff165ztokge     node6      Ready     Active         Reachable        24.0.9
+
+ID                          NAME               IMAGE                                                                                    NODE      DESIRED STATE   CURRENT STATE                    ERROR     PORTS
+icqadfmnndcasifhd7xaea3fj   shop_redis.1       redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe   node4     Running         Running less than a second ago             
+jbtcsk298d4u8gu3tg8naw9dh    \_ shop_redis.1   redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe   node3     Shutdown        Running 8 minutes ago                      
+jc1qxbg3t1h87tzb9uk7fh4cz    \_ shop_redis.1   redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe             Shutdown        Shutdown 8 minutes ago                     
+
+ID             NAME                     MODE         REPLICAS   IMAGE                       PORTS
+uqhmi50oty98   shop_frontend            replicated   3/3        yourrepo/flask-counter:v1   *:8080->5000/tcp
+k08sfz6do319   shop_payment-processor   replicated   2/2        yourrepo/payment-stub:v1    
+fkgzzlmra89w   shop_redis               replicated   2/1        redis:7-alpine              
+
+node3_status=down
+redis_desired_running=node4 Running less than a second ago
+EVENT redis Running on node4 at t+16.464s
+
+=== C1 timing summary ===
+stop_epoch=1797776714.43998
+node_down_epoch=1797776725.625036
+redis_running_epoch=1797776730.903921
+redis_new_node=node4
+detect_seconds= 11.185
+redis_recover_seconds= 16.464
+
+=== after recovery: node ls / stack ps / redis ping ===
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+4p8r0mrt5zc9iiwiqmvhbojve *   node1      Ready     Active         Leader           24.0.9
+pz021nz16va0qb5heojlfb1p1     node2      Ready     Active         Reachable        24.0.9
+0xc24kqpef53k04zs5pm9dwdr     node3      Down      Active         Unreachable      24.0.9
+ukz4sed0sc56cch37lx7nlrmy     node4      Ready     Active         Reachable        24.0.9
+ixeqexkru0pum0n4z98zs4uqv     node5      Ready     Active         Reachable        24.0.9
+6g6bpxr3lhk28gff165ztokge     node6      Ready     Active         Reachable        24.0.9
+
+ID                          NAME                       IMAGE                                                                                    NODE      DESIRED STATE   CURRENT STATE                    ERROR     PORTS
+u9oxckmc0gkycd6pckldys4zg   shop_frontend.1            yourrepo/flask-counter:v1                                                                node5     Running         Running 9 minutes ago                      
+74kku4q94j75m9y0wneiogdq9   shop_frontend.2            yourrepo/flask-counter:v1                                                                node6     Running         Running 9 minutes ago                      
+om3ylzjx4t643bo32y0pdx28f   shop_frontend.3            yourrepo/flask-counter:v1                                                                node4     Running         Running 9 minutes ago                      
+0c1pgtardo7dwzzjpne4syvtt   shop_payment-processor.1   yourrepo/payment-stub:v1                                                                 node2     Running         Running 9 minutes ago                      
+zo456gzx42toca0yofnvfr2wo   shop_payment-processor.2   yourrepo/payment-stub:v1                                                                 node1     Running         Running 9 minutes ago                      
+icqadfmnndcasifhd7xaea3fj   shop_redis.1               redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe   node4     Running         Running less than a second ago             
+jbtcsk298d4u8gu3tg8naw9dh    \_ shop_redis.1           redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe   node3     Shutdown        Running 8 minutes ago                      
+jc1qxbg3t1h87tzb9uk7fh4cz    \_ shop_redis.1           redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe             Shutdown        Shutdown 8 minutes ago                     
+
+ID             NAME                     MODE         REPLICAS   IMAGE                       PORTS
+uqhmi50oty98   shop_frontend            replicated   3/3        yourrepo/flask-counter:v1   *:8080->5000/tcp
+k08sfz6do319   shop_payment-processor   replicated   2/2        yourrepo/payment-stub:v1    
+fkgzzlmra89w   shop_redis               replicated   2/1        redis:7-alpine              
+
+frontend after recovery: 27c0590ead3d on lab3-node5
+PING redis (10.0.1.2): 56 data bytes
+64 bytes from 10.0.1.2: seq=0 ttl=64 time=0.098 ms
+64 bytes from 10.0.1.2: seq=1 ttl=64 time=0.078 ms
+
+--- redis ping statistics ---
+2 packets transmitted, 2 packets received, 0% packet loss
+round-trip min/avg/max = 0.078/0.088/0.098 ms
+
+=== frontend HTTP after node3 stop ===
+frontend host=7f7635080a16 node= path=/

@@ -1,0 +1,12 @@
+Part C evidence index
+00-baseline.txt                      cluster before failures
+01-node3-failure-reschedule.txt      stop node3, redis moved node3 -> node4
+02-node3-restore.txt                 node3 back Ready
+03-leader-failure-reelection.txt     stop leader node1, new leader node3
+04-leader-reelection-followup.txt    raft logs: election term 3, 4 votes
+05-node1-restore.txt                 node1 back Ready, node3 remains Leader
+06-build-broken-v2.txt               flask-counter:v2 exits 1, loaded on nodes
+07-rolling-update-broken-v2.txt      update paused, no automatic rollback
+08-manual-restore-v1.txt             manual return to v1
+09-final-state.txt                   cluster healthy after Part C
+frontend-v2.Dockerfile               broken image recipe

@@ -1,0 +1,37 @@
+=== frontend placement ===
+ID             NAME              IMAGE                       NODE      DESIRED STATE   CURRENT STATE                ERROR     PORTS
+u9oxckmc0gky   shop_frontend.1   yourrepo/flask-counter:v1   node5     Running         Running about a minute ago             
+74kku4q94j75   shop_frontend.2   yourrepo/flask-counter:v1   node6     Running         Running about a minute ago             
+om3ylzjx4t64   shop_frontend.3   yourrepo/flask-counter:v1   node4     Running         Running about a minute ago             
+
+=== routing mesh: curl :8080 on every node, 4 times each ===
+--- node1 ---
+frontend host=27c0590ead3d node= path=/
+frontend host=9c8e8099efd7 node= path=/
+frontend host=7f7635080a16 node= path=/
+frontend host=27c0590ead3d node= path=/
+--- node2 ---
+frontend host=27c0590ead3d node= path=/
+frontend host=9c8e8099efd7 node= path=/
+frontend host=7f7635080a16 node= path=/
+frontend host=27c0590ead3d node= path=/
+--- node3 ---
+frontend host=27c0590ead3d node= path=/
+frontend host=9c8e8099efd7 node= path=/
+frontend host=7f7635080a16 node= path=/
+frontend host=27c0590ead3d node= path=/
+--- node4 ---
+frontend host=27c0590ead3d node= path=/
+frontend host=9c8e8099efd7 node= path=/
+frontend host=7f7635080a16 node= path=/
+frontend host=27c0590ead3d node= path=/
+--- node5 ---
+frontend host=9c8e8099efd7 node= path=/
+frontend host=27c0590ead3d node= path=/
+frontend host=7f7635080a16 node= path=/
+frontend host=9c8e8099efd7 node= path=/
+--- node6 ---
+frontend host=27c0590ead3d node= path=/
+frontend host=9c8e8099efd7 node= path=/
+frontend host=7f7635080a16 node= path=/
+frontend host=27c0590ead3d node= path=/

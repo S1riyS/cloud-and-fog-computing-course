@@ -1,0 +1,30 @@
+=== frontend container 27c0590ead3d on lab3-node5 ===
+=== DNS: nslookup redis / frontend / payment-processor / tasks.redis ===
+Server:		127.0.0.11
+Address:	127.0.0.11:53
+
+Non-authoritative answer:
+
+Non-authoritative answer:
+Name:	redis
+Address: 10.0.1.2
+
+
+10.0.1.2          redis  redis
+10.0.1.4          frontend  frontend
+10.0.1.11         payment-processor  payment-processor
+10.0.1.16         tasks.redis  tasks.redis
+10.0.1.7          tasks.frontend  tasks.frontend
+
+=== /etc/resolv.conf in frontend ===
+nameserver 127.0.0.11
+options ndots:0
+
+=== ping redis by DNS name ===
+PING redis (10.0.1.2): 56 data bytes
+64 bytes from 10.0.1.2: seq=0 ttl=64 time=0.171 ms
+64 bytes from 10.0.1.2: seq=1 ttl=64 time=0.096 ms
+
+--- redis ping statistics ---
+2 packets transmitted, 2 packets received, 0% packet loss
+round-trip min/avg/max = 0.096/0.133/0.171 ms

@@ -1,0 +1,44 @@
+version: "3.8"
+
+# Топология: 5 менеджеров (все ноды — manager)
+# Сеть: overlay без шифрования
+# Update-стратегия: rolling, parallelism=1, failure_action=pause
+# Storage driver (для справки, задаётся на уровне демона, не в stack.yml): overlay2
+
+services:
+  redis:
+    image: redis:7-alpine
+    networks:
+      - backend
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == worker
+
+  frontend:
+    image: yourrepo/flask-counter:v1
+    ports:
+      - "8080:5000"
+    networks:
+      - backend
+    deploy:
+      replicas: 3
+      update_config:
+        parallelism: 1
+        failure_action: pause
+        order: start-first
+
+  payment-processor:
+    image: yourrepo/payment-stub:v1
+    labels:
+      - "com.company.data-class=payment-sensitive"
+    networks:
+      - backend
+    deploy:
+      replicas: 2
+
+networks:
+  backend:
+    driver: overlay
+    driver_opts: {}

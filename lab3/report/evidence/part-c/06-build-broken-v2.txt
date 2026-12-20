@@ -1,0 +1,110 @@
+=== build broken frontend v2 ===
+2026-12-20T14:27:29Z
+FROM python:3.11-alpine
+CMD ["python", "-c", "import sys; sys.stderr.write('flask-counter v2 intentionally broken\\n'); sys.exit(1)"]
+
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 173B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-alpine
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/1] FROM docker.io/library/python:3.11-alpine@sha256:66efe2080936ef8bc36355278e0df15159d1287a020af34176d0079e9b8d4586
+#4 resolve docker.io/library/python:3.11-alpine@sha256:66efe2080936ef8bc36355278e0df15159d1287a020af34176d0079e9b8d4586 done
+#4 CACHED
+
+#5 exporting to image
+#5 exporting layers done
+#5 exporting manifest sha256:38c05e84a6cb37285031eaa81bab62a12cdcbf515b1cf3105f55cc88ab23dc4d done
+#5 exporting config sha256:5dff70d29cbf9fd205c2300ec253a0d5ee0dabc574e6595dcac8ee90cb06e986 done
+#5 exporting attestation manifest sha256:ccfa60918f3171ec8ed86cef073fa52078e5b97dced755ab226adedb7f71941b done
+#5 exporting manifest list sha256:9dbdd0fb6db909e33206f1c25da4266987e738b4366513fb36e199b2e140d578 done
+#5 naming to docker.io/yourrepo/flask-counter:v2 done
+#5 unpacking to docker.io/yourrepo/flask-counter:v2 done
+#5 DONE 0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/odkqghbtuv8vimjbi9c0e66tx
+
+=== load v2 into all swarm nodes ===
+--- load node1 ---
+Loaded image: yourrepo/flask-counter:v2
+REPOSITORY               TAG       IMAGE ID       CREATED          SIZE
+yourrepo/flask-counter   v1        c6ce46aa7ec9   11 minutes ago   59MB
+yourrepo/flask-counter   v2        5dff70d29cbf   4 days ago       59MB
+--- load node2 ---
+Loaded image: yourrepo/flask-counter:v2
+REPOSITORY               TAG       IMAGE ID       CREATED          SIZE
+yourrepo/flask-counter   v1        c6ce46aa7ec9   11 minutes ago   59MB
+yourrepo/flask-counter   v2        5dff70d29cbf   4 days ago       59MB
+--- load node3 ---
+Loaded image: yourrepo/flask-counter:v2
+REPOSITORY               TAG       IMAGE ID       CREATED          SIZE
+yourrepo/flask-counter   v1        c6ce46aa7ec9   11 minutes ago   59MB
+yourrepo/flask-counter   v2        5dff70d29cbf   4 days ago       59MB
+--- load node4 ---
+Loaded image: yourrepo/flask-counter:v2
+REPOSITORY               TAG       IMAGE ID       CREATED          SIZE
+yourrepo/flask-counter   v1        c6ce46aa7ec9   11 minutes ago   59MB
+yourrepo/flask-counter   v2        5dff70d29cbf   4 days ago       59MB
+--- load node5 ---
+Loaded image: yourrepo/flask-counter:v2
+REPOSITORY               TAG       IMAGE ID       CREATED          SIZE
+yourrepo/flask-counter   v1        c6ce46aa7ec9   11 minutes ago   59MB
+yourrepo/flask-counter   v2        5dff70d29cbf   4 days ago       59MB
+--- load node6 ---
+Loaded image: yourrepo/flask-counter:v2
+REPOSITORY               TAG       IMAGE ID       CREATED          SIZE
+yourrepo/flask-counter   v1        c6ce46aa7ec9   11 minutes ago   59MB
+yourrepo/flask-counter   v2        5dff70d29cbf   4 days ago       59MB
+
+=== frontend before update, from leader node3 ===
+
+ID:		uqhmi50oty98gajxuvnulbnj2
+Name:		shop_frontend
+Labels:
+ com.docker.stack.image=yourrepo/flask-counter:v1
+ com.docker.stack.namespace=shop
+Service Mode:	Replicated
+ Replicas:	3
+Placement:
+UpdateConfig:
+ Parallelism:	1
+ On failure:	pause
+ Monitoring Period: 5s
+ Max failure ratio: 0
+ Update order:      start-first
+RollbackConfig:
+ Parallelism:	1
+ On failure:	pause
+ Monitoring Period: 5s
+ Max failure ratio: 0
+ Rollback order:    stop-first
+ContainerSpec:
+ Image:		yourrepo/flask-counter:v1
+Resources:
+Networks: shop_backend 
+Endpoint Mode:	vip
+Ports:
+ PublishedPort = 8080
+  Protocol = tcp
+  TargetPort = 5000
+  PublishMode = ingress 
+
+
+ID                          NAME              IMAGE                       NODE      DESIRED STATE   CURRENT STATE                ERROR     PORTS
+u9oxckmc0gkycd6pckldys4zg   shop_frontend.1   yourrepo/flask-counter:v1   node5     Running         Running about a minute ago             
+74kku4q94j75m9y0wneiogdq9   shop_frontend.2   yourrepo/flask-counter:v1   node6     Running         Running 58 seconds ago                 
+om3ylzjx4t643bo32y0pdx28f   shop_frontend.3   yourrepo/flask-counter:v1   node4     Running         Running about a minute ago             
+
+=== HTTP before update ===
+frontend host=7f7635080a16 node= path=/
+frontend host=9c8e8099efd7 node= path=/
+frontend host=27c0590ead3d node= path=/
+frontend host=7f7635080a16 node= path=/

@@ -1,0 +1,62 @@
+follow-up: first 80MiB allocation succeeded because memory.max is RAM limit; swap was still available
+
+=== swap and memory state after first allocation ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+memory.max=67108864
+memory.swap.max=134217728
+memory.swap.current=2793472
+memory.current=1556480
+memory.peak=67108864
+--- memory.events ---
+low 0
+high 0
+max 704
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
+--- memory.stat swap/anon ---
+anon 782336
+file 77824
+sock 0
+inactive_anon 45056
+active_anon 831488
+
+=== inside container swap files ===
+memory.max=67108864
+memory.swap.max=134217728
+memory.swap.current=2793472
+memory.current=10584064
+
+=== LIVE WRITE: disable swap so memory.max becomes a hard ceiling ===
+echo 0 > /sys/fs/cgroup/docker/b9183e7c368d1b0d7aa93b47592316ac33c09715d5e11a62cccf1731f0ef940d/memory.swap.max
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+memory.swap.max=0
+
+=== AFTER swap disable: inside and outside ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+VM memory.max=67108864
+VM memory.swap.max=0
+VM memory.current=1560576
+IN memory.max=67108864
+IN memory.swap.max=0
+IN memory.current=7806976
+
+=== retry 80MiB allocation with memory.max=64MiB and swap=0 ===
+alloc_exit=137
+
+=== memory.events after retry ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+low 0
+high 0
+max 725
+oom 1
+oom_kill 1
+oom_group_kill 0
+sock_throttled 0
+
+=== container still running, same PID ===
+Status=running Pid=60572 OOMKilled=true StartedAt=2026-12-20T13:50:10.479985926Z
+
+=== HTTP still answers ===
+lab3-part-a-ok

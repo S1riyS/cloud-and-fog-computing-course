@@ -1,0 +1,146 @@
+=== C2 follow-up after leader election settled ===
+2026-12-20T14:26:49Z
+
+=== node ls from node2 and node3 ===
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+4p8r0mrt5zc9iiwiqmvhbojve     node1      Unknown   Active         Unreachable      24.0.9
+pz021nz16va0qb5heojlfb1p1 *   node2      Ready     Active         Reachable        24.0.9
+0xc24kqpef53k04zs5pm9dwdr     node3      Ready     Active         Leader           24.0.9
+ukz4sed0sc56cch37lx7nlrmy     node4      Ready     Active         Reachable        24.0.9
+ixeqexkru0pum0n4z98zs4uqv     node5      Ready     Active         Reachable        24.0.9
+6g6bpxr3lhk28gff165ztokge     node6      Ready     Active         Reachable        24.0.9
+
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+4p8r0mrt5zc9iiwiqmvhbojve     node1      Unknown   Active         Unreachable      24.0.9
+pz021nz16va0qb5heojlfb1p1     node2      Ready     Active         Reachable        24.0.9
+0xc24kqpef53k04zs5pm9dwdr *   node3      Ready     Active         Leader           24.0.9
+ukz4sed0sc56cch37lx7nlrmy     node4      Ready     Active         Reachable        24.0.9
+ixeqexkru0pum0n4z98zs4uqv     node5      Ready     Active         Reachable        24.0.9
+6g6bpxr3lhk28gff165ztokge     node6      Ready     Active         Reachable        24.0.9
+
+=== node3 inspect self ===
+Hostname=node3 Status=ready Addr=0.0.0.0 ManagerAddr=172.21.0.4:2377 Leader=true Reachability=reachable
+
+=== node1 inspect from node3 ===
+ID:			4p8r0mrt5zc9iiwiqmvhbojve
+Hostname:              	node1
+Joined at:             	2026-12-20 14:15:24.8339765 +0000 utc
+Status:
+ State:			Unknown
+ Message:              	Node moved to "unknown" state due to leadership change in cluster
+ Availability:         	Active
+ Address:		172.21.0.2
+Manager Status:
+ Address:		172.21.0.2:2377
+ Raft Status:		Unreachable
+ Leader:		No
+Platform:
+ Operating System:	linux
+ Architecture:		aarch64
+Resources:
+ CPUs:			12
+ Memory:		7.748GiB
+Plugins:
+ Log:		awslogs, fluentd, gcplogs, gelf, journald, json-file, local, logentries, splunk, syslog
+ Network:		bridge, host, ipvlan, macvlan, null, overlay
+ Volume:		local
+Engine Version:		24.0.9
+TLS Info:
+ TrustRoot:
+-----BEGIN CERTIFICATE-----
+MIIBajCCARCgAwIBAgIUVyyXltlU5JEEhN6sW7UPpWeTffYwCgYIKoZIzj0EAwIw
+EzERMA8GA1UEAxMIc3dhcm0tY2EwHhcNMjYxMjIwMTQxMDAwWhcNNDYxMjE1MTQx
+MDAwWjATMREwDwYDVQQDEwhzd2FybS1jYTBZMBMGByqGSM49AgEGCCqGSM49AwEH
+A0IABLICLJgy/HRCXoa403vbPnaoWJxrUDv5zvc2goNIX0aOqRW8Ot9S+2ovLPdn
+yISewc4FUpJGw+nsWQOQYOzr5nujQjBAMA4GA1UdDwEB/wQEAwIBBjAPBgNVHRMB
+Af8EBTADAQH/MB0GA1UdDgQWBBQxWKkAfUS21ljpPp39CB+XMRgEhDAKBggqhkjO
+PQQDAgNIADBFAiBClAnudI1IuekObYUJIAvExUtuvsoWUXiRO2Ji7z787QIhALdt
+4it6xzVjIFW1tQf7LLLG8iSGG5FIYOGwGlO3IhRP
+-----END CERTIFICATE-----
+
+ Issuer Subject:	MBMxETAPBgNVBAMTCHN3YXJtLWNh
+ Issuer Public Key:	MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEsgIsmDL8dEJehrjTe9s+dqhYnGtQO/nO9zaCg0hfRo6pFbw631L7ai8s92fIhJ7BzgVSkkbD6exZA5Bg7Ovmew==
+
+=== stack services/ps from node3 ===
+ID             NAME                     MODE         REPLICAS   IMAGE                       PORTS
+uqhmi50oty98   shop_frontend            replicated   3/3        yourrepo/flask-counter:v1   *:8080->5000/tcp
+k08sfz6do319   shop_payment-processor   replicated   2/2        yourrepo/payment-stub:v1    
+fkgzzlmra89w   shop_redis               replicated   1/1        redis:7-alpine              
+
+ID                          NAME                       IMAGE                                                                                    NODE      DESIRED STATE   CURRENT STATE             ERROR     PORTS
+u9oxckmc0gkycd6pckldys4zg   shop_frontend.1            yourrepo/flask-counter:v1                                                                node5     Running         Running 26 seconds ago              
+74kku4q94j75m9y0wneiogdq9   shop_frontend.2            yourrepo/flask-counter:v1                                                                node6     Running         Running 16 seconds ago              
+om3ylzjx4t643bo32y0pdx28f   shop_frontend.3            yourrepo/flask-counter:v1                                                                node4     Running         Running 19 seconds ago              
+0c1pgtardo7dwzzjpne4syvtt   shop_payment-processor.1   yourrepo/payment-stub:v1                                                                 node2     Running         Running 22 seconds ago              
+zo456gzx42toca0yofnvfr2wo   shop_payment-processor.2   yourrepo/payment-stub:v1                                                                 node1     Running         Running 10 minutes ago              
+icqadfmnndcasifhd7xaea3fj   shop_redis.1               redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe   node4     Running         Running 19 seconds ago              
+jbtcsk298d4u8gu3tg8naw9dh    \_ shop_redis.1           redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe   node3     Shutdown        Shutdown 51 seconds ago             
+jc1qxbg3t1h87tzb9uk7fh4cz    \_ shop_redis.1           redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe             Shutdown        Shutdown 9 minutes ago              
+
+=== frontend container ids ===
+lab3-node2: lab3-node3: lab3-node4: 7f7635080a16 shop_frontend.3.om3ylzjx4t643bo32y0pdx28f Up 10 minutes
+lab3-node5: 27c0590ead3d shop_frontend.1.u9oxckmc0gkycd6pckldys4zg Up 10 minutes
+lab3-node6: 9c8e8099efd7 shop_frontend.2.74kku4q94j75m9y0wneiogdq9 Up 10 minutes
+
+=== redis ping from frontend on node5 ===
+frontend=27c0590ead3d
+PING redis (10.0.1.2): 56 data bytes
+64 bytes from 10.0.1.2: seq=0 ttl=64 time=0.074 ms
+64 bytes from 10.0.1.2: seq=1 ttl=64 time=0.094 ms
+
+--- redis ping statistics ---
+2 packets transmitted, 2 packets received, 0% packet loss
+round-trip min/avg/max = 0.074/0.084/0.094 ms
+
+=== raft-related logs on node3 ===
+[ 7583.979952] veth0: renamed from veth2b60a88
+[ 7583.980078] br0: port 2(veth0) entered blocking state
+[ 7583.980080] br0: port 2(veth0) entered disabled state
+[ 7583.980084] veth0: entered allmulticast mode
+[ 7583.980110] veth0: entered promiscuous mode
+[ 7583.999499] eth0: renamed from vethab0878e
+[ 7583.999698] br0: port 2(veth0) entered blocking state
+[ 7583.999701] br0: port 2(veth0) entered forwarding state
+[ 7584.019130] IPVS: starting estimator thread 0...
+[ 7584.081301] IPVS: using max 194 ests per chain, 465600 per kthread
+
+time="2026-12-20T14:15:26.121333667Z" level=info msg="3654fcb644e3d12f switched to configuration voters=()" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:15:26.121352125Z" level=info msg="3654fcb644e3d12f became follower at term 0" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:15:26.121357792Z" level=info msg="newRaft 3654fcb644e3d12f [peers: [], term: 0, commit: 0, applied: 0, lastindex: 0, lastterm: 0]" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:15:26.830487709Z" level=info msg="3654fcb644e3d12f [term: 0] received a MsgHeartbeat message with higher term from 2643141da648aef0 [term: 2]" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:15:26.830515084Z" level=info msg="3654fcb644e3d12f became follower at term 2" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:15:26.830522292Z" level=info msg="raft.node: 3654fcb644e3d12f elected leader 2643141da648aef0 at term 2" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:15:26.833041667Z" level=info msg="3654fcb644e3d12f switched to configuration voters=(2757069514457263856)" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:15:26.833435042Z" level=info msg="3654fcb644e3d12f switched to configuration voters=(2757069514457263856 6735407368059697851)" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:15:26.833559792Z" level=info msg="3654fcb644e3d12f switched to configuration voters=(2757069514457263856 3915031835861831983 6735407368059697851)" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:15:27.709023751Z" level=info msg="3654fcb644e3d12f switched to configuration voters=(2757069514457263856 3915031835861831983 6735407368059697851 7725461998905678574)" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:15:28.303822501Z" level=info msg="3654fcb644e3d12f switched to configuration voters=(2757069514457263856 3915031835861831983 6735407368059697851 7725461998905678574 8136312377533710390)" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:15:29.898973835Z" level=info msg="3654fcb644e3d12f switched to configuration voters=(2757069514457263856 3915031835861831983 6612645356267888578 6735407368059697851 7725461998905678574 8136312377533710390)" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:25:55.895878417Z" level=info msg="3654fcb644e3d12f switched to configuration voters=()" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:25:55.895914709Z" level=info msg="3654fcb644e3d12f became follower at term 2" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:25:55.895924375Z" level=info msg="newRaft 3654fcb644e3d12f [peers: [], term: 2, commit: 85, applied: 0, lastindex: 85, lastterm: 2]" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:25:55.896255625Z" level=info msg="3654fcb644e3d12f switched to configuration voters=(2757069514457263856)" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:25:55.896678750Z" level=info msg="3654fcb644e3d12f switched to configuration voters=(2757069514457263856 6735407368059697851)" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:25:55.896787709Z" level=info msg="3654fcb644e3d12f switched to configuration voters=(2757069514457263856 3915031835861831983 6735407368059697851)" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:25:55.896989084Z" level=info msg="3654fcb644e3d12f switched to configuration voters=(2757069514457263856 3915031835861831983 6735407368059697851 7725461998905678574)" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:25:55.898349584Z" level=info msg="3654fcb644e3d12f switched to configuration voters=(2757069514457263856 3915031835861831983 6735407368059697851 7725461998905678574 8136312377533710390)" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:25:55.899049459Z" level=info msg="3654fcb644e3d12f switched to configuration voters=(2757069514457263856 3915031835861831983 6612645356267888578 6735407368059697851 7725461998905678574 8136312377533710390)" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:26:02.833318045Z" level=info msg="raft.node: 3654fcb644e3d12f elected leader 2643141da648aef0 at term 2" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:26:22.893647555Z" level=info msg="3654fcb644e3d12f is starting a new election at term 2" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:26:22.893673388Z" level=info msg="3654fcb644e3d12f became candidate at term 3" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:26:22.893690055Z" level=info msg="3654fcb644e3d12f received MsgVoteResp from 3654fcb644e3d12f at term 3" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:26:22.893699346Z" level=info msg="3654fcb644e3d12f [logterm: 2, index: 98] sent MsgVote request to 2643141da648aef0 at term 3" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:26:22.893703721Z" level=info msg="3654fcb644e3d12f [logterm: 2, index: 98] sent MsgVote request to 5bc4d5ea8dfbdfc2 at term 3" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:26:22.893708930Z" level=info msg="3654fcb644e3d12f [logterm: 2, index: 98] sent MsgVote request to 5d78f950c6bf3abb at term 3" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:26:22.893713805Z" level=info msg="3654fcb644e3d12f [logterm: 2, index: 98] sent MsgVote request to 6b365ac1ba8d5aee at term 3" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:26:22.893717263Z" level=info msg="3654fcb644e3d12f [logterm: 2, index: 98] sent MsgVote request to 70e9fcffd482c036 at term 3" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:26:22.893724846Z" level=info msg="raft.node: 3654fcb644e3d12f lost leader 2643141da648aef0 at term 3" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:26:22.896913388Z" level=info msg="3654fcb644e3d12f received MsgVoteResp from 6b365ac1ba8d5aee at term 3" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:26:22.896926971Z" level=info msg="3654fcb644e3d12f has received 2 MsgVoteResp votes and 0 vote rejections" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:26:22.897175596Z" level=info msg="3654fcb644e3d12f received MsgVoteResp from 70e9fcffd482c036 at term 3" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:26:22.897204596Z" level=info msg="3654fcb644e3d12f has received 3 MsgVoteResp votes and 0 vote rejections" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:26:22.897522513Z" level=info msg="3654fcb644e3d12f received MsgVoteResp from 5d78f950c6bf3abb at term 3" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:26:22.897540013Z" level=info msg="3654fcb644e3d12f has received 4 MsgVoteResp votes and 0 vote rejections" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:26:22.897546846Z" level=info msg="3654fcb644e3d12f became leader at term 3" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:26:22.897554846Z" level=info msg="raft.node: 3654fcb644e3d12f elected leader 3654fcb644e3d12f at term 3" module=raft node.id=0xc24kqpef53k04zs5pm9dwdr
+time="2026-12-20T14:26:22.898840638Z" level=info msg="leadership changed from not yet part of a raft cluster to 0xc24kqpef53k04zs5pm9dwdr" module=node node.id=0xc24kqpef53k04zs5pm9dwdr

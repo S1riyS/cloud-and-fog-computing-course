@@ -1,0 +1,8 @@
+=== docker inspect final identity after live cgroup writes ===
+Id=b9183e7c368d1b0d7aa93b47592316ac33c09715d5e11a62cccf1731f0ef940d Pid=60572 Status=running StartedAt=2026-12-20T13:50:10.479985926Z Memory=134217728 NanoCpus=500000000 OOMKilled=true
+
+=== live cgroup values now ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+memory.max=67108864
+memory.swap.max=0
+cpu.max=20000 100000

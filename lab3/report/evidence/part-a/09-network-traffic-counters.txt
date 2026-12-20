@@ -1,0 +1,253 @@
+follow-up network: lab-ubuntu has no ip/wget; collect routes from /proc and generate traffic from inside the Linux VM
+
+=== inside container: IP and routes from /proc ===
+--- /proc/net/fib_trie ---
+Main:
+  +-- 0.0.0.0/0 3 0 5
+     |-- 0.0.0.0
+        /0 universe UNICAST
+     +-- 127.0.0.0/8 2 0 2
+        +-- 127.0.0.0/31 1 0 0
+           |-- 127.0.0.0
+              /8 host LOCAL
+           |-- 127.0.0.1
+              /32 host LOCAL
+        |-- 127.255.255.255
+           /32 link BROADCAST
+     +-- 172.17.0.0/16 2 0 2
+        +-- 172.17.0.0/30 2 0 2
+           |-- 172.17.0.0
+              /16 link UNICAST
+           |-- 172.17.0.3
+              /32 host LOCAL
+        |-- 172.17.255.255
+           /32 link BROADCAST
+Local:
+  +-- 0.0.0.0/0 3 0 5
+     |-- 0.0.0.0
+        /0 universe UNICAST
+     +-- 127.0.0.0/8 2 0 2
+        +-- 127.0.0.0/31 1 0 0
+           |-- 127.0.0.0
+              /8 host LOCAL
+           |-- 127.0.0.1
+              /32 host LOCAL
+        |-- 127.255.255.255
+           /32 link BROADCAST
+     +-- 172.17.0.0/16 2 0 2
+        +-- 172.17.0.0/30 2 0 2
+           |-- 172.17.0.0
+              /16 link UNICAST
+           |-- 172.17.0.3
+              /32 host LOCAL
+        |-- 172.17.255.255
+           /32 link BROADCAST
+
+--- /proc/net/route ---
+Iface	Destination	Gateway 	Flags	RefCnt	Use	Metric	Mask		MTU	Window	IRTT                                                       
+eth0	00000000	010011AC	0003	0	0	0	00000000	0	0	0                                                                               
+eth0	000011AC	00000000	0001	0	0	0	0000FFFF	0	0	0                                                                               
+
+--- /proc/net/arp ---
+IP address       HW type     Flags       HW address            Mask     Device
+172.17.0.1       0x1         0x2         1a:22:4f:20:55:aa     *        eth0
+
+eth0_iflink=56
+eth0_ifindex=11
+
+=== nsenter into container netns from VM and run ip ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: tunl0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/ipip 0.0.0.0 brd 0.0.0.0
+3: gre0@NONE: <NOARP> mtu 1476 qdisc noop state DOWN group default qlen 1000
+    link/gre 0.0.0.0 brd 0.0.0.0
+4: gretap0@NONE: <BROADCAST,MULTICAST> mtu 1462 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+5: erspan0@NONE: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+6: ip_vti0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/ipip 0.0.0.0 brd 0.0.0.0
+7: ip6_vti0@NONE: <NOARP> mtu 1428 qdisc noop state DOWN group default qlen 1000
+    link/tunnel6 :: brd :: permaddr 6a22:5473:ffbf::
+8: sit0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/sit 0.0.0.0 brd 0.0.0.0
+9: ip6tnl0@NONE: <NOARP> mtu 1452 qdisc noop state DOWN group default qlen 1000
+    link/tunnel6 :: brd :: permaddr de6c:8177:5811::
+10: ip6gre0@NONE: <NOARP> mtu 1448 qdisc noop state DOWN group default qlen 1000
+    link/gre6 :: brd :: permaddr b2ca:885a:9fad::
+11: eth0@if56: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 65535 qdisc noqueue state UP group default 
+    link/ether 2a:1b:90:a5:1e:28 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+    inet 172.17.0.3/16 brd 172.17.255.255 scope global eth0
+       valid_lft forever preferred_lft forever
+
+default via 172.17.0.1 dev eth0 
+172.17.0.0/16 dev eth0 proto kernel scope link src 172.17.0.3 
+
+172.17.0.1 dev eth0 lladdr 1a:22:4f:20:55:aa REACHABLE 
+
+=== counters BEFORE VM-side traffic ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+Chain DOCKER (2 references)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        0     0 DNAT       6    --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:56676 to:172.20.0.3:6443
+2        0     0 DNAT       6    --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:56407 to:172.19.0.3:6443
+3        0     0 DNAT       6    --  *      *       0.0.0.0/0            127.0.0.1            tcp dpt:9080 to:172.17.0.2:80
+4        0     0 DNAT       6    --  *      *       0.0.0.0/0            127.0.0.1            tcp dpt:9443 to:172.17.0.2:443
+5        0     0 DNAT       6    --  *      *       0.0.0.0/0            127.0.0.1            tcp dpt:6443 to:172.17.0.2:6443
+6        0     0 DNAT       6    --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:18080 to:172.17.0.3:8080
+
+Chain POSTROUTING (policy ACCEPT 0 packets, 0 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+1      513 30780 MASQUERADE  0    --  *      docker0  0.0.0.0/0            0.0.0.0/0            ADDRTYPE match src-type LOCAL
+2      164  9813 MASQUERADE  0    --  *      !docker0  172.17.0.0/16        0.0.0.0/0           
+3        1    40 MASQUERADE  0    --  *      br-d557a4c7ffc8  0.0.0.0/0            0.0.0.0/0            ADDRTYPE match src-type LOCAL
+4        0     0 MASQUERADE  0    --  *      !br-d557a4c7ffc8  192.168.49.0/24      0.0.0.0/0           
+5        1    40 MASQUERADE  0    --  *      docker_gwbridge  0.0.0.0/0            0.0.0.0/0            ADDRTYPE match src-type LOCAL
+6        0     0 MASQUERADE  0    --  *      !docker_gwbridge  172.18.0.0/16        0.0.0.0/0           
+7        1    40 MASQUERADE  0    --  *      br-9ecbcb6a2b4b  0.0.0.0/0            0.0.0.0/0            ADDRTYPE match src-type LOCAL
+8       24  1440 MASQUERADE  0    --  *      !br-9ecbcb6a2b4b  172.19.0.0/16        0.0.0.0/0           
+9       13   760 MASQUERADE  0    --  *      br-9838d7ce5b41  0.0.0.0/0            0.0.0.0/0            ADDRTYPE match src-type LOCAL
+10      18  1080 MASQUERADE  0    --  *      !br-9838d7ce5b41  172.20.0.0/16        0.0.0.0/0           
+11       0     0 MASQUERADE  6    --  *      *       172.20.0.3           172.20.0.3           tcp dpt:6443
+12       0     0 MASQUERADE  6    --  *      *       172.19.0.3           172.19.0.3           tcp dpt:6443
+13       0     0 MASQUERADE  6    --  *      *       172.17.0.2           172.17.0.2           tcp dpt:80
+14       0     0 MASQUERADE  6    --  *      *       172.17.0.2           172.17.0.2           tcp dpt:443
+15       0     0 MASQUERADE  6    --  *      *       172.17.0.2           172.17.0.2           tcp dpt:6443
+16       0     0 MASQUERADE  6    --  *      *       172.17.0.3           172.17.0.3           tcp dpt:8080
+
+Chain DOCKER (5 references)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        0     0 ACCEPT     6    --  !docker0 docker0  0.0.0.0/0            172.17.0.3           tcp dpt:8080
+2        0     0 ACCEPT     6    --  !docker0 docker0  0.0.0.0/0            172.17.0.2           tcp dpt:6443
+3        0     0 ACCEPT     6    --  !docker0 docker0  0.0.0.0/0            172.17.0.2           tcp dpt:443
+4        0     0 ACCEPT     6    --  !docker0 docker0  0.0.0.0/0            172.17.0.2           tcp dpt:80
+5        0     0 ACCEPT     6    --  !br-9ecbcb6a2b4b br-9ecbcb6a2b4b  0.0.0.0/0            172.19.0.3           tcp dpt:6443
+6        0     0 ACCEPT     6    --  !br-9838d7ce5b41 br-9838d7ce5b41  0.0.0.0/0            172.20.0.3           tcp dpt:6443
+7        0     0 DROP       0    --  !br-9838d7ce5b41 br-9838d7ce5b41  0.0.0.0/0            0.0.0.0/0           
+8        0     0 DROP       0    --  !br-9ecbcb6a2b4b br-9ecbcb6a2b4b  0.0.0.0/0            0.0.0.0/0           
+9        0     0 DROP       0    --  !docker_gwbridge docker_gwbridge  0.0.0.0/0            0.0.0.0/0           
+10       0     0 DROP       0    --  !br-d557a4c7ffc8 br-d557a4c7ffc8  0.0.0.0/0            0.0.0.0/0           
+11       0     0 DROP       0    --  !docker0 docker0  0.0.0.0/0            0.0.0.0/0           
+
+Chain FORWARD (policy ACCEPT 0 packets, 0 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+1    1584K 3901M DOCKER-USER  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+2     295K 2284M DOCKER-FORWARD  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+
+=== inbound from Linux VM to published port 18080 ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+sh: line 1: wget: command not found
+
+=== inbound from Linux VM directly to container IP:8080 ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+sh: line 1: wget: command not found
+
+=== outbound from container via perl to 1.1.1.1:80 ===
+HTTP/1.1 301 Moved Permanently
+Server: cloudflare
+Date: Sun, 20 Dec 2026 13:51:18 GMT
+Content-Type: text/html
+Content-Length: 167
+Connection: close
+Location: https://1.1.1.1/
+CF-RAY: a6cf1efa9d8c9d9b-DME
+
+
+=== counters AFTER VM-side and outbound traffic ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+Chain DOCKER (2 references)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        0     0 DNAT       6    --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:56676 to:172.20.0.3:6443
+2        0     0 DNAT       6    --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:56407 to:172.19.0.3:6443
+3        0     0 DNAT       6    --  *      *       0.0.0.0/0            127.0.0.1            tcp dpt:9080 to:172.17.0.2:80
+4        0     0 DNAT       6    --  *      *       0.0.0.0/0            127.0.0.1            tcp dpt:9443 to:172.17.0.2:443
+5        0     0 DNAT       6    --  *      *       0.0.0.0/0            127.0.0.1            tcp dpt:6443 to:172.17.0.2:6443
+6        0     0 DNAT       6    --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:18080 to:172.17.0.3:8080
+
+Chain POSTROUTING (policy ACCEPT 0 packets, 0 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+1      513 30780 MASQUERADE  0    --  *      docker0  0.0.0.0/0            0.0.0.0/0            ADDRTYPE match src-type LOCAL
+2      165  9873 MASQUERADE  0    --  *      !docker0  172.17.0.0/16        0.0.0.0/0           
+3        1    40 MASQUERADE  0    --  *      br-d557a4c7ffc8  0.0.0.0/0            0.0.0.0/0            ADDRTYPE match src-type LOCAL
+4        0     0 MASQUERADE  0    --  *      !br-d557a4c7ffc8  192.168.49.0/24      0.0.0.0/0           
+5        1    40 MASQUERADE  0    --  *      docker_gwbridge  0.0.0.0/0            0.0.0.0/0            ADDRTYPE match src-type LOCAL
+6        0     0 MASQUERADE  0    --  *      !docker_gwbridge  172.18.0.0/16        0.0.0.0/0           
+7        1    40 MASQUERADE  0    --  *      br-9ecbcb6a2b4b  0.0.0.0/0            0.0.0.0/0            ADDRTYPE match src-type LOCAL
+8       24  1440 MASQUERADE  0    --  *      !br-9ecbcb6a2b4b  172.19.0.0/16        0.0.0.0/0           
+9       13   760 MASQUERADE  0    --  *      br-9838d7ce5b41  0.0.0.0/0            0.0.0.0/0            ADDRTYPE match src-type LOCAL
+10      18  1080 MASQUERADE  0    --  *      !br-9838d7ce5b41  172.20.0.0/16        0.0.0.0/0           
+11       0     0 MASQUERADE  6    --  *      *       172.20.0.3           172.20.0.3           tcp dpt:6443
+12       0     0 MASQUERADE  6    --  *      *       172.19.0.3           172.19.0.3           tcp dpt:6443
+13       0     0 MASQUERADE  6    --  *      *       172.17.0.2           172.17.0.2           tcp dpt:80
+14       0     0 MASQUERADE  6    --  *      *       172.17.0.2           172.17.0.2           tcp dpt:443
+15       0     0 MASQUERADE  6    --  *      *       172.17.0.2           172.17.0.2           tcp dpt:6443
+16       0     0 MASQUERADE  6    --  *      *       172.17.0.3           172.17.0.3           tcp dpt:8080
+
+Chain DOCKER (5 references)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        0     0 ACCEPT     6    --  !docker0 docker0  0.0.0.0/0            172.17.0.3           tcp dpt:8080
+2        0     0 ACCEPT     6    --  !docker0 docker0  0.0.0.0/0            172.17.0.2           tcp dpt:6443
+3        0     0 ACCEPT     6    --  !docker0 docker0  0.0.0.0/0            172.17.0.2           tcp dpt:443
+4        0     0 ACCEPT     6    --  !docker0 docker0  0.0.0.0/0            172.17.0.2           tcp dpt:80
+5        0     0 ACCEPT     6    --  !br-9ecbcb6a2b4b br-9ecbcb6a2b4b  0.0.0.0/0            172.19.0.3           tcp dpt:6443
+6        0     0 ACCEPT     6    --  !br-9838d7ce5b41 br-9838d7ce5b41  0.0.0.0/0            172.20.0.3           tcp dpt:6443
+7        0     0 DROP       0    --  !br-9838d7ce5b41 br-9838d7ce5b41  0.0.0.0/0            0.0.0.0/0           
+8        0     0 DROP       0    --  !br-9ecbcb6a2b4b br-9ecbcb6a2b4b  0.0.0.0/0            0.0.0.0/0           
+9        0     0 DROP       0    --  !docker_gwbridge docker_gwbridge  0.0.0.0/0            0.0.0.0/0           
+10       0     0 DROP       0    --  !br-d557a4c7ffc8 br-d557a4c7ffc8  0.0.0.0/0            0.0.0.0/0           
+11       0     0 DROP       0    --  !docker0 docker0  0.0.0.0/0            0.0.0.0/0           
+
+Chain FORWARD (policy ACCEPT 0 packets, 0 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+1    1585K 3901M DOCKER-USER  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+2     295K 2284M DOCKER-FORWARD  0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+
+=== conntrack entries for container ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+ipv4     2 tcp      6 107 TIME_WAIT src=192.168.65.1 dst=172.17.0.3 sport=54704 dport=8080 src=172.17.0.3 dst=192.168.65.1 sport=8080 dport=54704 [ASSURED] mark=0 zone=0 use=2
+ipv4     2 tcp      6 107 TIME_WAIT src=192.168.65.1 dst=172.17.0.3 sport=60305 dport=8080 src=172.17.0.3 dst=192.168.65.1 sport=8080 dport=60305 [ASSURED] mark=0 zone=0 use=2
+ipv4     2 tcp      6 97 TIME_WAIT src=192.168.65.1 dst=172.17.0.3 sport=38212 dport=8080 src=172.17.0.3 dst=192.168.65.1 sport=8080 dport=38212 [ASSURED] mark=0 zone=0 use=2
+ipv4     2 tcp      6 107 TIME_WAIT src=192.168.65.1 dst=172.17.0.3 sport=64083 dport=8080 src=172.17.0.3 dst=192.168.65.1 sport=8080 dport=64083 [ASSURED] mark=0 zone=0 use=2
+ipv4     2 tcp      6 119 TIME_WAIT src=172.17.0.3 dst=1.1.1.1 sport=38392 dport=80 src=1.1.1.1 dst=192.168.65.3 sport=80 dport=38392 [ASSURED] mark=0 zone=0 use=2
+ipv4     2 tcp      6 52 TIME_WAIT src=192.168.65.1 dst=172.17.0.3 sport=62704 dport=8080 src=172.17.0.3 dst=192.168.65.1 sport=8080 dport=62704 [ASSURED] mark=0 zone=0 use=2
+ipv4     2 tcp      6 85 TIME_WAIT src=192.168.65.1 dst=172.17.0.3 sport=20469 dport=8080 src=172.17.0.3 dst=192.168.65.1 sport=8080 dport=20469 [ASSURED] mark=0 zone=0 use=2
+ipv4     2 tcp      6 107 TIME_WAIT src=192.168.65.1 dst=172.17.0.3 sport=21336 dport=8080 src=172.17.0.3 dst=192.168.65.1 sport=8080 dport=21336 [ASSURED] mark=0 zone=0 use=2
+ipv4     2 tcp      6 107 TIME_WAIT src=192.168.65.1 dst=172.17.0.3 sport=29425 dport=8080 src=172.17.0.3 dst=192.168.65.1 sport=8080 dport=29425 [ASSURED] mark=0 zone=0 use=2
+
+=== nft rules mentioning 18080 / 172.17.0.3 / masquerade ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+# Warning: table ip filter is managed by iptables-nft, do not touch!
+# Warning: table ip6 filter is managed by iptables-nft, do not touch!
+# Warning: table ip nat is managed by iptables-nft, do not touch!
+# Warning: table ip6 nat is managed by iptables-nft, do not touch!
+20:		iifname != "docker0" oifname "docker0" ip daddr 172.17.0.3 tcp dport 8080 counter packets 0 bytes 0 accept
+21:		iifname != "docker0" oifname "docker0" ip daddr 172.17.0.2 tcp dport 6443 counter packets 0 bytes 0 accept
+22:		iifname != "docker0" oifname "docker0" ip daddr 172.17.0.2 tcp dport 443 counter packets 0 bytes 0 accept
+23:		iifname != "docker0" oifname "docker0" ip daddr 172.17.0.2 tcp dport 80 counter packets 0 bytes 0 accept
+30:		iifname != "docker0" oifname "docker0" counter packets 0 bytes 0 drop
+42:		iifname "docker0" counter packets 78327 bytes 4224780 accept
+50:		oifname "docker0" counter packets 16 bytes 640 jump DOCKER
+58:		oifname "docker0" ct state related,established counter packets 106 bytes 20970 accept
+119:		tcp dport 18080 counter packets 0 bytes 0 dnat to 172.17.0.3:8080
+134:		oifname "docker0" fib saddr type local counter packets 513 bytes 30780 masquerade
+135:		oifname != "docker0" ip saddr 172.17.0.0/16 counter packets 165 bytes 9873 masquerade
+136:		oifname "br-d557a4c7ffc8" fib saddr type local counter packets 1 bytes 40 masquerade
+137:		oifname != "br-d557a4c7ffc8" ip saddr 192.168.49.0/24 counter packets 0 bytes 0 masquerade
+138:		oifname "docker_gwbridge" fib saddr type local counter packets 1 bytes 40 masquerade
+139:		oifname != "docker_gwbridge" ip saddr 172.18.0.0/16 counter packets 0 bytes 0 masquerade
+140:		oifname "br-9ecbcb6a2b4b" fib saddr type local counter packets 1 bytes 40 masquerade
+141:		oifname != "br-9ecbcb6a2b4b" ip saddr 172.19.0.0/16 counter packets 24 bytes 1440 masquerade
+142:		oifname "br-9838d7ce5b41" fib saddr type local counter packets 13 bytes 760 masquerade
+143:		oifname != "br-9838d7ce5b41" ip saddr 172.20.0.0/16 counter packets 18 bytes 1080 masquerade
+144:		ip saddr 172.20.0.3 ip daddr 172.20.0.3 tcp dport 6443 counter packets 0 bytes 0 masquerade
+145:		ip saddr 172.19.0.3 ip daddr 172.19.0.3 tcp dport 6443 counter packets 0 bytes 0 masquerade
+146:		ip saddr 172.17.0.2 ip daddr 172.17.0.2 tcp dport 80 counter packets 0 bytes 0 masquerade
+147:		ip saddr 172.17.0.2 ip daddr 172.17.0.2 tcp dport 443 counter packets 0 bytes 0 masquerade
+148:		ip saddr 172.17.0.2 ip daddr 172.17.0.2 tcp dport 6443 counter packets 0 bytes 0 masquerade
+149:		ip saddr 172.17.0.3 ip daddr 172.17.0.3 tcp dport 8080 counter packets 0 bytes 0 masquerade

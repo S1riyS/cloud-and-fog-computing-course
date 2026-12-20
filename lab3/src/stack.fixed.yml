@@ -1,0 +1,42 @@
+version: "3.8"
+
+# Исправленная конфигурация: в топологии 6 manager и 0 worker,
+# поэтому redis нельзя ограничивать node.role == worker.
+
+services:
+  redis:
+    image: redis:7-alpine
+    networks:
+      - backend
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+
+  frontend:
+    image: yourrepo/flask-counter:v1
+    ports:
+      - "8080:5000"
+    networks:
+      - backend
+    deploy:
+      replicas: 3
+      update_config:
+        parallelism: 1
+        failure_action: pause
+        order: start-first
+
+  payment-processor:
+    image: yourrepo/payment-stub:v1
+    labels:
+      - "com.company.data-class=payment-sensitive"
+    networks:
+      - backend
+    deploy:
+      replicas: 2
+
+networks:
+  backend:
+    driver: overlay
+    driver_opts: {}

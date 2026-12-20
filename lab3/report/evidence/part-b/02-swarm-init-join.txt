@@ -1,0 +1,36 @@
+=== swarm init on node1 ===
+Swarm initialized: current node (4p8r0mrt5zc9iiwiqmvhbojve) is now a manager.
+
+To add a worker to this swarm, run the following command:
+
+    docker swarm join --token SWMTKN-1-3op3mckny8a5f366ze42nub2g7g7i603bc60zuoqupqtj70m7m-2rvu44xkqx0h6yulmisfu6fv1 172.21.0.2:2377
+
+To add a manager to this swarm, run 'docker swarm join-token manager' and follow the instructions.
+
+
+=== manager join token ===
+manager_token=SWMTKN-1-3op3mckny8a5f366ze42nub2g7g7i603bc60zuoqupqtj70m7m-b48zm3tny94gj1rc10j8no9y0
+
+=== worker join token ===
+worker_token=SWMTKN-1-3op3mckny8a5f366ze42nub2g7g7i603bc60zuoqupqtj70m7m-2rvu44xkqx0h6yulmisfu6fv1
+
+=== join nodes 2-6 as managers ===
+--- join node2 ---
+This node joined a swarm as a manager.
+--- join node3 ---
+This node joined a swarm as a manager.
+--- join node4 ---
+This node joined a swarm as a manager.
+--- join node5 ---
+This node joined a swarm as a manager.
+--- join node6 ---
+This node joined a swarm as a manager.
+
+=== docker node ls ===
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+4p8r0mrt5zc9iiwiqmvhbojve *   node1      Ready     Active         Leader           24.0.9
+pz021nz16va0qb5heojlfb1p1     node2      Ready     Active         Reachable        24.0.9
+0xc24kqpef53k04zs5pm9dwdr     node3      Ready     Active         Reachable        24.0.9
+ukz4sed0sc56cch37lx7nlrmy     node4      Ready     Active         Reachable        24.0.9
+ixeqexkru0pum0n4z98zs4uqv     node5      Ready     Active         Reachable        24.0.9
+6g6bpxr3lhk28gff165ztokge     node6      Ready     Active         Reachable        24.0.9

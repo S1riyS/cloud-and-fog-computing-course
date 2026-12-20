@@ -1,0 +1,113 @@
+=== date ===
+2026-12-20T14:14:27Z
+=== host docker ===
+Swarm=inactive Driver=overlayfs Mem=8319238144 NCPU=12
+=== create network ===
+ff418db1fbc1659be7d7c5ff3154937a4c7048d758c264fd5cd6abbfbf14472a
+=== start probe node1 with overlay2 ===
+c62e5d4680762320fc2b1ba2123fb8b7e46c4448d5ae4b9dac55e78f8a3612d7
+=== node1 docker info ===
+Client:
+ Version:    24.0.9
+ Context:    default
+ Debug Mode: false
+ Plugins:
+  buildx: Docker Buildx (Docker Inc.)
+    Version:  v0.16.2
+    Path:     /usr/local/libexec/docker/cli-plugins/docker-buildx
+  compose: Docker Compose (Docker Inc.)
+    Version:  v2.29.1
+    Path:     /usr/local/libexec/docker/cli-plugins/docker-compose
+
+Server:
+ Containers: 0
+  Running: 0
+  Paused: 0
+  Stopped: 0
+ Images: 0
+ Server Version: 24.0.9
+ Storage Driver: overlay2
+  Backing Filesystem: extfs
+  Supports d_type: true
+  Using metacopy: false
+  Native Overlay Diff: true
+  userxattr: false
+ Logging Driver: json-file
+ Cgroup Driver: cgroupfs
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gcplogs gelf journald json-file local logentries splunk syslog
+ Swarm: inactive
+ Runtimes: io.containerd.runc.v2 runc
+ Default Runtime: runc
+ Init Binary: docker-init
+ containerd version: 7c3aca7a610df76212171d200ca3811ff6096eb8
+ runc version: v1.1.12-0-g51d5e94
+ init version: de40ad0
+ Security Options:
+  seccomp
+   Profile: builtin
+  cgroupns
+ Kernel Version: 7.0.12-linuxkit
+ Operating System: Alpine Linux v3.20 (containerized)
+ OSType: linux
+ Architecture: aarch64
+ CPUs: 12
+ Total Memory: 7.748GiB
+ Name: node1
+ ID: 857e8c8e-adf6-466e-8066-d1067e3f2333
+ Docker Root Dir: /var/lib/docker
+ Debug Mode: false
+ Experimental: false
+ Insecure Registries:
+  127.0.0.0/8
+ Live Restore Enabled: false
+ Product License: Community Engine
+
+WARNING: API is accessible on http://0.0.0.0:2375 without encryption.
+         Access to the remote API is equivalent to root access on the host. Refer
+         to the 'Docker daemon attack surface' section in the documentation for
+         more information: https://docs.docker.com/go/attack-surface/
+=== node1 logs ===
+time="2026-12-20T14:14:45.235298093Z" level=info msg="loading plugin \"io.containerd.service.v1.namespaces-service\"..." type=io.containerd.service.v1
+time="2026-12-20T14:14:45.235304551Z" level=info msg="loading plugin \"io.containerd.service.v1.snapshots-service\"..." type=io.containerd.service.v1
+time="2026-12-20T14:14:45.235310843Z" level=info msg="loading plugin \"io.containerd.runtime.v1.linux\"..." type=io.containerd.runtime.v1
+time="2026-12-20T14:14:45.235848176Z" level=info msg="loading plugin \"io.containerd.monitor.v1.cgroups\"..." type=io.containerd.monitor.v1
+time="2026-12-20T14:14:45.235998301Z" level=info msg="loading plugin \"io.containerd.service.v1.tasks-service\"..." type=io.containerd.service.v1
+time="2026-12-20T14:14:45.236020884Z" level=info msg="loading plugin \"io.containerd.grpc.v1.introspection\"..." type=io.containerd.grpc.v1
+time="2026-12-20T14:14:45.236027593Z" level=info msg="loading plugin \"io.containerd.transfer.v1.local\"..." type=io.containerd.transfer.v1
+time="2026-12-20T14:14:45.236039176Z" level=info msg="loading plugin \"io.containerd.internal.v1.restart\"..." type=io.containerd.internal.v1
+time="2026-12-20T14:14:45.236095801Z" level=info msg="loading plugin \"io.containerd.grpc.v1.containers\"..." type=io.containerd.grpc.v1
+time="2026-12-20T14:14:45.236113051Z" level=info msg="loading plugin \"io.containerd.grpc.v1.content\"..." type=io.containerd.grpc.v1
+time="2026-12-20T14:14:45.236119759Z" level=info msg="loading plugin \"io.containerd.grpc.v1.diff\"..." type=io.containerd.grpc.v1
+time="2026-12-20T14:14:45.236125718Z" level=info msg="loading plugin \"io.containerd.grpc.v1.events\"..." type=io.containerd.grpc.v1
+time="2026-12-20T14:14:45.236138009Z" level=info msg="loading plugin \"io.containerd.grpc.v1.healthcheck\"..." type=io.containerd.grpc.v1
+time="2026-12-20T14:14:45.236156051Z" level=info msg="loading plugin \"io.containerd.grpc.v1.images\"..." type=io.containerd.grpc.v1
+time="2026-12-20T14:14:45.236166176Z" level=info msg="loading plugin \"io.containerd.grpc.v1.leases\"..." type=io.containerd.grpc.v1
+time="2026-12-20T14:14:45.236172634Z" level=info msg="loading plugin \"io.containerd.grpc.v1.namespaces\"..." type=io.containerd.grpc.v1
+time="2026-12-20T14:14:45.236189801Z" level=info msg="loading plugin \"io.containerd.internal.v1.opt\"..." type=io.containerd.internal.v1
+time="2026-12-20T14:14:45.237968384Z" level=info msg="loading plugin \"io.containerd.grpc.v1.sandbox-controllers\"..." type=io.containerd.grpc.v1
+time="2026-12-20T14:14:45.237986718Z" level=info msg="loading plugin \"io.containerd.grpc.v1.sandboxes\"..." type=io.containerd.grpc.v1
+time="2026-12-20T14:14:45.237992301Z" level=info msg="loading plugin \"io.containerd.grpc.v1.snapshots\"..." type=io.containerd.grpc.v1
+time="2026-12-20T14:14:45.237998384Z" level=info msg="loading plugin \"io.containerd.grpc.v1.streaming\"..." type=io.containerd.grpc.v1
+time="2026-12-20T14:14:45.238003843Z" level=info msg="loading plugin \"io.containerd.grpc.v1.tasks\"..." type=io.containerd.grpc.v1
+time="2026-12-20T14:14:45.238010884Z" level=info msg="loading plugin \"io.containerd.grpc.v1.transfer\"..." type=io.containerd.grpc.v1
+time="2026-12-20T14:14:45.238020634Z" level=info msg="loading plugin \"io.containerd.grpc.v1.version\"..." type=io.containerd.grpc.v1
+time="2026-12-20T14:14:45.238029093Z" level=info msg="loading plugin \"io.containerd.tracing.processor.v1.otlp\"..." type=io.containerd.tracing.processor.v1
+time="2026-12-20T14:14:45.238042384Z" level=info msg="skip loading plugin \"io.containerd.tracing.processor.v1.otlp\"..." error="no OpenTelemetry endpoint: skip plugin" type=io.containerd.tracing.processor.v1
+time="2026-12-20T14:14:45.238047551Z" level=info msg="loading plugin \"io.containerd.internal.v1.tracing\"..." type=io.containerd.internal.v1
+time="2026-12-20T14:14:45.238052759Z" level=info msg="skipping tracing processor initialization (no tracing plugin)" error="no OpenTelemetry endpoint: skip plugin"
+time="2026-12-20T14:14:45.238236968Z" level=info msg=serving... address=/var/run/docker/containerd/containerd-debug.sock
+time="2026-12-20T14:14:45.238275634Z" level=info msg=serving... address=/var/run/docker/containerd/containerd.sock.ttrpc
+time="2026-12-20T14:14:45.238321134Z" level=info msg=serving... address=/var/run/docker/containerd/containerd.sock
+time="2026-12-20T14:14:45.238336926Z" level=info msg="containerd successfully booted in 0.035200s"
+time="2026-12-20T14:14:45.259891468Z" level=info msg="[graphdriver] trying configured driver: overlay2"
+time="2026-12-20T14:14:45.271025218Z" level=info msg="Loading containers: start."
+time="2026-12-20T14:14:45.329379718Z" level=info msg="Loading containers: done."
+time="2026-12-20T14:14:45.339994676Z" level=warning msg="WARNING: API is accessible on http://0.0.0.0:2375 without encryption.\n         Access to the remote API is equivalent to root access on the host. Refer\n         to the 'Docker daemon attack surface' section in the documentation for\n         more information: https://docs.docker.com/go/attack-surface/"
+time="2026-12-20T14:14:45.340018176Z" level=info msg="Docker daemon" commit=fca702d graphdriver=overlay2 version=24.0.9
+time="2026-12-20T14:14:45.340690718Z" level=info msg="Daemon has completed initialization"
+time="2026-12-20T14:14:45.385796218Z" level=info msg="API listen on /var/run/docker.sock"
+time="2026-12-20T14:14:45.385833801Z" level=info msg="API listen on [::]:2375"

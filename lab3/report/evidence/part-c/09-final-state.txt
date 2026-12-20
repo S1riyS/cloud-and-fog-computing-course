@@ -1,0 +1,48 @@
+=== final settled state after Part C ===
+2026-12-20T14:29:03Z
+
+NAMES        STATUS
+lab3-node6   Up 14 minutes
+lab3-node5   Up 14 minutes
+lab3-node4   Up 14 minutes
+lab3-node3   Up 3 minutes
+lab3-node2   Up 14 minutes
+lab3-node1   Up 2 minutes
+
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+4p8r0mrt5zc9iiwiqmvhbojve     node1      Ready     Active         Reachable        24.0.9
+pz021nz16va0qb5heojlfb1p1     node2      Ready     Active         Reachable        24.0.9
+0xc24kqpef53k04zs5pm9dwdr *   node3      Ready     Active         Leader           24.0.9
+ukz4sed0sc56cch37lx7nlrmy     node4      Ready     Active         Reachable        24.0.9
+ixeqexkru0pum0n4z98zs4uqv     node5      Ready     Active         Reachable        24.0.9
+6g6bpxr3lhk28gff165ztokge     node6      Ready     Active         Reachable        24.0.9
+
+Hostname=node1 Status=ready Leader=false Reachability=reachable
+Hostname=node2 Status=ready Leader=false Reachability=reachable
+Hostname=node3 Status=ready Leader=true Reachability=reachable
+Hostname=node4 Status=ready Leader=false Reachability=reachable
+Hostname=node5 Status=ready Leader=false Reachability=reachable
+Hostname=node6 Status=ready Leader=false Reachability=reachable
+
+ID             NAME                     MODE         REPLICAS   IMAGE                       PORTS
+uqhmi50oty98   shop_frontend            replicated   3/3        yourrepo/flask-counter:v1   *:8080->5000/tcp
+k08sfz6do319   shop_payment-processor   replicated   2/2        yourrepo/payment-stub:v1    
+fkgzzlmra89w   shop_redis               replicated   1/1        redis:7-alpine              
+
+ID                          NAME                       IMAGE                                                                                    NODE      DESIRED STATE   CURRENT STATE            ERROR     PORTS
+c5zz9t3rgd885dt3f62fzr9k5   shop_frontend.1            yourrepo/flask-counter:v1                                                                node5     Running         Running 30 seconds ago             
+i8pvyyoazjr6xng6n0iz21n46   shop_frontend.2            yourrepo/flask-counter:v1                                                                node1     Running         Running 35 seconds ago             
+om3ylzjx4t643bo32y0pdx28f   shop_frontend.3            yourrepo/flask-counter:v1                                                                node4     Running         Running 2 minutes ago              
+0c1pgtardo7dwzzjpne4syvtt   shop_payment-processor.1   yourrepo/payment-stub:v1                                                                 node2     Running         Running 2 minutes ago              
+6rh5x33xrwtlydcrnrup89qao   shop_payment-processor.2   yourrepo/payment-stub:v1                                                                 node3     Running         Running 2 minutes ago              
+icqadfmnndcasifhd7xaea3fj   shop_redis.1               redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe   node4     Running         Running 2 minutes ago              
+
+Image=yourrepo/flask-counter:v1 Update={"State":"completed","StartedAt":"2026-12-20T14:28:25.730834792Z","CompletedAt":"2026-12-20T14:28:43.208362675Z","Message":"update completed"}
+
+=== HTTP ===
+frontend host=7a8bf61579e4 node= path=/
+frontend host=c3eab6c36d6d node= path=/
+frontend host=7f7635080a16 node= path=/
+frontend host=7a8bf61579e4 node= path=/
+frontend host=c3eab6c36d6d node= path=/
+frontend host=7f7635080a16 node= path=/

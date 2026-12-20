@@ -1,0 +1,167 @@
+container=b9183e7c368d pid=60572
+
+=== /proc/60572/cgroup on VM ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+0::/../b9183e7c368d1b0d7aa93b47592316ac33c09715d5e11a62cccf1731f0ef940d
+
+=== cgroup dir listing ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+CG=/sys/fs/cgroup/docker/b9183e7c368d1b0d7aa93b47592316ac33c09715d5e11a62cccf1731f0ef940d
+total 0
+drwxr-xr-x  2 root root 0 Dec 20 13:50 .
+drwxr-xr-x 10 root root 0 Dec 20 12:20 ..
+-r--r--r--  1 root root 0 Dec 20 13:50 cgroup.controllers
+-r--r--r--  1 root root 0 Dec 20 13:50 cgroup.events
+-rw-r--r--  1 root root 0 Dec 20 13:50 cgroup.freeze
+--w-------  1 root root 0 Dec 20 13:50 cgroup.kill
+-rw-r--r--  1 root root 0 Dec 20 13:50 cgroup.max.depth
+-rw-r--r--  1 root root 0 Dec 20 13:50 cgroup.max.descendants
+-rw-r--r--  1 root root 0 Dec 20 13:50 cgroup.pressure
+-rw-r--r--  1 root root 0 Dec 20 13:50 cgroup.procs
+-r--r--r--  1 root root 0 Dec 20 13:50 cgroup.stat
+-r--r--r--  1 root root 0 Dec 20 13:50 cgroup.stat.local
+-rw-r--r--  1 root root 0 Dec 20 13:50 cgroup.subtree_control
+-rw-r--r--  1 root root 0 Dec 20 13:50 cgroup.threads
+-rw-r--r--  1 root root 0 Dec 20 13:50 cgroup.type
+-rw-r--r--  1 root root 0 Dec 20 13:50 cpu.idle
+-rw-r--r--  1 root root 0 Dec 20 13:50 cpu.max
+-rw-r--r--  1 root root 0 Dec 20 13:50 cpu.max.burst
+-rw-r--r--  1 root root 0 Dec 20 13:50 cpu.pressure
+-r--r--r--  1 root root 0 Dec 20 13:50 cpu.stat
+-r--r--r--  1 root root 0 Dec 20 13:50 cpu.stat.local
+-rw-r--r--  1 root root 0 Dec 20 13:50 cpu.weight
+-rw-r--r--  1 root root 0 Dec 20 13:50 cpu.weight.nice
+-rw-r--r--  1 root root 0 Dec 20 13:50 cpuset.cpus
+-r--r--r--  1 root root 0 Dec 20 13:50 cpuset.cpus.effective
+-rw-r--r--  1 root root 0 Dec 20 13:50 cpuset.cpus.exclusive
+-r--r--r--  1 root root 0 Dec 20 13:50 cpuset.cpus.exclusive.effective
+-rw-r--r--  1 root root 0 Dec 20 13:50 cpuset.cpus.partition
+-rw-r--r--  1 root root 0 Dec 20 13:50 cpuset.mems
+-r--r--r--  1 root root 0 Dec 20 13:50 cpuset.mems.effective
+-r--r--r--  1 root root 0 Dec 20 13:50 hugetlb.1GB.current
+-r--r--r--  1 root root 0 Dec 20 13:50 hugetlb.1GB.events
+-r--r--r--  1 root root 0 Dec 20 13:50 hugetlb.1GB.events.local
+-rw-r--r--  1 root root 0 Dec 20 13:50 hugetlb.1GB.max
+-r--r--r--  1 root root 0 Dec 20 13:50 hugetlb.1GB.numa_stat
+-r--r--r--  1 root root 0 Dec 20 13:50 hugetlb.1GB.rsvd.current
+-rw-r--r--  1 root root 0 Dec 20 13:50 hugetlb.1GB.rsvd.max
+-r--r--r--  1 root root 0 Dec 20 13:50 hugetlb.2MB.current
+-r--r--r--  1 root root 0 Dec 20 13:50 hugetlb.2MB.events
+-r--r--r--  1 root root 0 Dec 20 13:50 hugetlb.2MB.events.local
+-rw-r--r--  1 root root 0 Dec 20 13:50 hugetlb.2MB.max
+-r--r--r--  1 root root 0 Dec 20 13:50 hugetlb.2MB.numa_stat
+-r--r--r--  1 root root 0 Dec 20 13:50 hugetlb.2MB.rsvd.current
+-rw-r--r--  1 root root 0 Dec 20 13:50 hugetlb.2MB.rsvd.max
+-r--r--r--  1 root root 0 Dec 20 13:50 hugetlb.32MB.current
+-r--r--r--  1 root root 0 Dec 20 13:50 hugetlb.32MB.events
+-r--r--r--  1 root root 0 Dec 20 13:50 hugetlb.32MB.events.local
+-rw-r--r--  1 root root 0 Dec 20 13:50 hugetlb.32MB.max
+-r--r--r--  1 root root 0 Dec 20 13:50 hugetlb.32MB.numa_stat
+-r--r--r--  1 root root 0 Dec 20 13:50 hugetlb.32MB.rsvd.current
+-rw-r--r--  1 root root 0 Dec 20 13:50 hugetlb.32MB.rsvd.max
+-r--r--r--  1 root root 0 Dec 20 13:50 hugetlb.64KB.current
+-r--r--r--  1 root root 0 Dec 20 13:50 hugetlb.64KB.events
+-r--r--r--  1 root root 0 Dec 20 13:50 hugetlb.64KB.events.local
+-rw-r--r--  1 root root 0 Dec 20 13:50 hugetlb.64KB.max
+-r--r--r--  1 root root 0 Dec 20 13:50 hugetlb.64KB.numa_stat
+-r--r--r--  1 root root 0 Dec 20 13:50 hugetlb.64KB.rsvd.current
+-rw-r--r--  1 root root 0 Dec 20 13:50 hugetlb.64KB.rsvd.max
+-rw-r--r--  1 root root 0 Dec 20 13:50 io.max
+-rw-r--r--  1 root root 0 Dec 20 13:50 io.pressure
+-r--r--r--  1 root root 0 Dec 20 13:50 io.stat
+-r--r--r--  1 root root 0 Dec 20 13:50 memory.current
+-r--r--r--  1 root root 0 Dec 20 13:50 memory.events
+-r--r--r--  1 root root 0 Dec 20 13:50 memory.events.local
+-rw-r--r--  1 root root 0 Dec 20 13:50 memory.high
+-rw-r--r--  1 root root 0 Dec 20 13:50 memory.low
+-rw-r--r--  1 root root 0 Dec 20 13:50 memory.max
+-rw-r--r--  1 root root 0 Dec 20 13:50 memory.min
+-rw-r--r--  1 root root 0 Dec 20 13:50 memory.oom.group
+-rw-r--r--  1 root root 0 Dec 20 13:50 memory.peak
+-rw-r--r--  1 root root 0 Dec 20 13:50 memory.pressure
+--w-------  1 root root 0 Dec 20 13:50 memory.reclaim
+-r--r--r--  1 root root 0 Dec 20 13:50 memory.stat
+-r--r--r--  1 root root 0 Dec 20 13:50 memory.swap.current
+-r--r--r--  1 root root 0 Dec 20 13:50 memory.swap.events
+-rw-r--r--  1 root root 0 Dec 20 13:50 memory.swap.high
+-rw-r--r--  1 root root 0 Dec 20 13:50 memory.swap.max
+-rw-r--r--  1 root root 0 Dec 20 13:50 memory.swap.peak
+-r--r--r--  1 root root 0 Dec 20 13:50 memory.zswap.current
+-rw-r--r--  1 root root 0 Dec 20 13:50 memory.zswap.max
+-rw-r--r--  1 root root 0 Dec 20 13:50 memory.zswap.writeback
+-r--r--r--  1 root root 0 Dec 20 13:50 pids.current
+-r--r--r--  1 root root 0 Dec 20 13:50 pids.events
+-r--r--r--  1 root root 0 Dec 20 13:50 pids.events.local
+-rw-r--r--  1 root root 0 Dec 20 13:50 pids.max
+-r--r--r--  1 root root 0 Dec 20 13:50 pids.peak
+-r--r--r--  1 root root 0 Dec 20 13:50 rdma.current
+-rw-r--r--  1 root root 0 Dec 20 13:50 rdma.max
+
+controllers:
+cpuset cpu io memory hugetlb pids rdma
+subtree:
+procs:
+60572
+
+=== limits on VM (outside container) ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+--- memory.max ---
+134217728
+--- memory.high ---
+max
+--- memory.current ---
+4173824
+--- memory.swap.max ---
+134217728
+--- cpu.max ---
+50000 100000
+--- cpu.weight ---
+100
+--- cpu.stat ---
+usage_usec 47176
+user_usec 33238
+system_usec 13938
+nice_usec 0
+nr_periods 5
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+--- pids.max ---
+64
+--- pids.current ---
+1
+--- io.max ---
+
+=== limits inside container (cgroup namespace) ===
+--- /proc/1/cgroup ---
+0::/
+--- mount ---
+cgroup on /sys/fs/cgroup type cgroup2 (ro,nosuid,nodev,noexec,relatime)
+--- files ---
+--- memory.max ---
+134217728
+--- memory.high ---
+max
+--- memory.current ---
+12664832
+--- memory.swap.max ---
+134217728
+--- cpu.max ---
+50000 100000
+--- cpu.weight ---
+100
+--- cpu.stat ---
+usage_usec 62806
+user_usec 41516
+system_usec 21290
+nice_usec 0
+nr_periods 5
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+--- pids.max ---
+64
+--- pids.current ---
+3

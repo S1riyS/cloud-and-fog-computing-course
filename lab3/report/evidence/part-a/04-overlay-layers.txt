@@ -1,0 +1,72 @@
+container=b9183e7c368d id=b9183e7c368d1b0d7aa93b47592316ac33c09715d5e11a62cccf1731f0ef940d
+
+=== docker info storage ===
+Driver=overlayfs DriverStatus=[["driver-type","io.containerd.snapshotter.v1"]] DockerRootDir=/var/lib/docker
+
+=== /var/lib/docker/overlay2 exists? ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+ls: cannot access '/var/lib/docker/overlay2': No such file or directory
+drwx--x--- 9 root root 4096 Dec 20 13:50 /var/lib/docker/rootfs/overlayfs
+
+=== merged mount for this container ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+/var/lib/docker/rootfs/overlayfs/b9183e7c368d1b0d7aa93b47592316ac33c09715d5e11a62cccf1731f0ef940d overlay overlay rw,relatime,lowerdir=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/821/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/223/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/222/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/216/fs,upperdir=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/822/fs,workdir=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/822/work,nouserxattr
+
+overlay on /var/lib/docker/rootfs/overlayfs/b9183e7c368d1b0d7aa93b47592316ac33c09715d5e11a62cccf1731f0ef940d type overlay (rw,relatime,lowerdir=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/821/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/223/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/222/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/216/fs,upperdir=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/822/fs,workdir=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/822/work,nouserxattr)
+
+=== GraphDriver from inspect (reference only) ===
+null
+
+=== snapshot dirs: merged / upper / work / lower ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+MERGED=/var/lib/docker/rootfs/overlayfs/b9183e7c368d1b0d7aa93b47592316ac33c09715d5e11a62cccf1731f0ef940d
+total 72
+drwxr-xr-x 1 root root 4096 Dec 20 13:50 .
+drwx--x--- 9 root root 4096 Dec 20 13:50 ..
+-rwxr-xr-x 1 root root    0 Dec 20 13:50 .dockerenv
+drwxr-xr-x 2 root root 4096 Nov  8 13:17 app
+lrwxrwxrwx 1 root root    7 Apr 22  2024 bin -> usr/bin
+drwxr-xr-x 2 root root 4096 Apr 22  2024 boot
+drwxr-xr-x 1 root root 4096 Dec 20 13:50 dev
+drwxr-xr-x 1 root root 4096 Dec 20 13:50 etc
+drwxr-xr-x 3 root root 4096 Oct 24 14:12 home
+
+OPTIONS=rw,relatime,lowerdir=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/821/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/223/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/222/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/216/fs,upperdir=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/822/fs,workdir=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/822/work,nouserxattr
+
+UPPER=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/822/fs
+WORK=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/822/work
+LOWER=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/821/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/223/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/222/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/216/fs
+
+--- upperdir listing ---
+total 8
+drwxr-xr-x 2 root root 4096 Dec 20 13:50 .
+drwx------ 4 root root 4096 Dec 20 13:50 ..
+
+--- workdir listing ---
+total 12
+drwx--x--x 3 root root 4096 Dec 20 13:50 .
+drwx------ 4 root root 4096 Dec 20 13:50 ..
+d--------- 2 root root 4096 Dec 20 13:50 work
+
+--- lowerdir first layer listing ---
+FIRST_LOWER=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/821/fs
+total 16
+drwxr-xr-x 4 root root 4096 Dec 20 13:50 .
+drwx------ 4 root root 4096 Dec 20 13:50 ..
+-rwxr-xr-x 1 root root    0 Dec 20 13:50 .dockerenv
+drwxr-xr-x 4 root root 4096 Dec 20 13:50 dev
+drwxr-xr-x 2 root root 4096 Dec 20 13:50 etc
+
+--- write a file in container and show it appears in upperdir ---
+-rw-r--r-- 1 root root 23 Dec 20 13:50 /tmp/lab3-overlay-probe.txt
+written-from-container
+
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+--- probe file in merged ---
+-rw-r--r-- 1 root root 23 Dec 20 13:50 /var/lib/docker/rootfs/overlayfs/b9183e7c368d1b0d7aa93b47592316ac33c09715d5e11a62cccf1731f0ef940d/tmp/lab3-overlay-probe.txt
+written-from-container
+--- probe file in upper ---
+-rw-r--r-- 1 root root 23 Dec 20 13:50 /var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/822/fs/tmp/lab3-overlay-probe.txt
+written-from-container
+--- probe file in first lower? ---
+ls: cannot access '/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/821/fs/tmp/lab3-overlay-probe.txt': No such file or directory

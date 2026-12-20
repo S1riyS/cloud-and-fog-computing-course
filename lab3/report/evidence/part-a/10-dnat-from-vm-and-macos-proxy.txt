@@ -1,0 +1,88 @@
+follow-up: hit published port from inside the Linux VM so DNAT counters can move
+macOS published-port traffic arrived as 192.168.65.1 -> 172.17.0.3:8080 and left DNAT counters at 0
+
+=== DNAT/FORWARD counters before VM published-port request ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+Chain DOCKER (2 references)
+1        0     0 DNAT       6    --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:56676 to:172.20.0.3:6443
+2        0     0 DNAT       6    --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:56407 to:172.19.0.3:6443
+3        0     0 DNAT       6    --  *      *       0.0.0.0/0            127.0.0.1            tcp dpt:9080 to:172.17.0.2:80
+4        0     0 DNAT       6    --  *      *       0.0.0.0/0            127.0.0.1            tcp dpt:9443 to:172.17.0.2:443
+5        0     0 DNAT       6    --  *      *       0.0.0.0/0            127.0.0.1            tcp dpt:6443 to:172.17.0.2:6443
+6        0     0 DNAT       6    --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:18080 to:172.17.0.3:8080
+
+Chain DOCKER (5 references)
+1        0     0 ACCEPT     6    --  !docker0 docker0  0.0.0.0/0            172.17.0.3           tcp dpt:8080
+2        0     0 ACCEPT     6    --  !docker0 docker0  0.0.0.0/0            172.17.0.2           tcp dpt:6443
+3        0     0 ACCEPT     6    --  !docker0 docker0  0.0.0.0/0            172.17.0.2           tcp dpt:443
+4        0     0 ACCEPT     6    --  !docker0 docker0  0.0.0.0/0            172.17.0.2           tcp dpt:80
+5        0     0 ACCEPT     6    --  !br-9ecbcb6a2b4b br-9ecbcb6a2b4b  0.0.0.0/0            172.19.0.3           tcp dpt:6443
+6        0     0 ACCEPT     6    --  !br-9838d7ce5b41 br-9838d7ce5b41  0.0.0.0/0            172.20.0.3           tcp dpt:6443
+
+=== HTTP from VM host network to 127.0.0.1:18080 ===
+HTTP/1.1 200 OK
+Content-Length: 14
+Connection: close
+
+lab3-part-a-ok
+
+=== HTTP from VM host network to VM address 192.168.65.3:18080 ===
+HTTP/1.1 200 OK
+Content-Length: 14
+Connection: close
+
+lab3-part-a-ok
+
+=== DNAT/FORWARD counters after VM published-port requests ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+Chain DOCKER (2 references)
+1        0     0 DNAT       6    --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:56676 to:172.20.0.3:6443
+2        0     0 DNAT       6    --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:56407 to:172.19.0.3:6443
+3        0     0 DNAT       6    --  *      *       0.0.0.0/0            127.0.0.1            tcp dpt:9080 to:172.17.0.2:80
+4        0     0 DNAT       6    --  *      *       0.0.0.0/0            127.0.0.1            tcp dpt:9443 to:172.17.0.2:443
+5        0     0 DNAT       6    --  *      *       0.0.0.0/0            127.0.0.1            tcp dpt:6443 to:172.17.0.2:6443
+6        2   120 DNAT       6    --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:18080 to:172.17.0.3:8080
+
+Chain DOCKER (5 references)
+1        0     0 ACCEPT     6    --  !docker0 docker0  0.0.0.0/0            172.17.0.3           tcp dpt:8080
+2        0     0 ACCEPT     6    --  !docker0 docker0  0.0.0.0/0            172.17.0.2           tcp dpt:6443
+3        0     0 ACCEPT     6    --  !docker0 docker0  0.0.0.0/0            172.17.0.2           tcp dpt:443
+4        0     0 ACCEPT     6    --  !docker0 docker0  0.0.0.0/0            172.17.0.2           tcp dpt:80
+5        0     0 ACCEPT     6    --  !br-9ecbcb6a2b4b br-9ecbcb6a2b4b  0.0.0.0/0            172.19.0.3           tcp dpt:6443
+6        0     0 ACCEPT     6    --  !br-9838d7ce5b41 br-9838d7ce5b41  0.0.0.0/0            172.20.0.3           tcp dpt:6443
+
+Chain POSTROUTING (policy ACCEPT 0 packets, 0 bytes)
+1      515 30900 MASQUERADE  0    --  *      docker0  0.0.0.0/0            0.0.0.0/0            ADDRTYPE match src-type LOCAL
+2      165  9873 MASQUERADE  0    --  *      !docker0  172.17.0.0/16        0.0.0.0/0           
+3        1    40 MASQUERADE  0    --  *      br-d557a4c7ffc8  0.0.0.0/0            0.0.0.0/0            ADDRTYPE match src-type LOCAL
+4        0     0 MASQUERADE  0    --  *      !br-d557a4c7ffc8  192.168.49.0/24      0.0.0.0/0           
+5        1    40 MASQUERADE  0    --  *      docker_gwbridge  0.0.0.0/0            0.0.0.0/0            ADDRTYPE match src-type LOCAL
+6        0     0 MASQUERADE  0    --  *      !docker_gwbridge  172.18.0.0/16        0.0.0.0/0           
+7        1    40 MASQUERADE  0    --  *      br-9ecbcb6a2b4b  0.0.0.0/0            0.0.0.0/0            ADDRTYPE match src-type LOCAL
+8       24  1440 MASQUERADE  0    --  *      !br-9ecbcb6a2b4b  172.19.0.0/16        0.0.0.0/0           
+9       13   760 MASQUERADE  0    --  *      br-9838d7ce5b41  0.0.0.0/0            0.0.0.0/0            ADDRTYPE match src-type LOCAL
+10      18  1080 MASQUERADE  0    --  *      !br-9838d7ce5b41  172.20.0.0/16        0.0.0.0/0           
+11       0     0 MASQUERADE  6    --  *      *       172.20.0.3           172.20.0.3           tcp dpt:6443
+12       0     0 MASQUERADE  6    --  *      *       172.19.0.3           172.19.0.3           tcp dpt:6443
+13       0     0 MASQUERADE  6    --  *      *       172.17.0.2           172.17.0.2           tcp dpt:80
+14       0     0 MASQUERADE  6    --  *      *       172.17.0.2           172.17.0.2           tcp dpt:443
+15       0     0 MASQUERADE  6    --  *      *       172.17.0.2           172.17.0.2           tcp dpt:6443
+16       0     0 MASQUERADE  6    --  *      *       172.17.0.3           172.17.0.3           tcp dpt:8080
+
+=== conntrack after DNAT attempt ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+ipv4     2 tcp      6 96 TIME_WAIT src=192.168.65.1 dst=172.17.0.3 sport=54704 dport=8080 src=172.17.0.3 dst=192.168.65.1 sport=8080 dport=54704 [ASSURED] mark=0 zone=0 use=2
+ipv4     2 tcp      6 96 TIME_WAIT src=192.168.65.1 dst=172.17.0.3 sport=60305 dport=8080 src=172.17.0.3 dst=192.168.65.1 sport=8080 dport=60305 [ASSURED] mark=0 zone=0 use=2
+ipv4     2 tcp      6 85 TIME_WAIT src=192.168.65.1 dst=172.17.0.3 sport=38212 dport=8080 src=172.17.0.3 dst=192.168.65.1 sport=8080 dport=38212 [ASSURED] mark=0 zone=0 use=2
+ipv4     2 tcp      6 96 TIME_WAIT src=192.168.65.1 dst=172.17.0.3 sport=64083 dport=8080 src=172.17.0.3 dst=192.168.65.1 sport=8080 dport=64083 [ASSURED] mark=0 zone=0 use=2
+ipv4     2 tcp      6 119 TIME_WAIT src=192.168.65.3 dst=192.168.65.3 sport=61614 dport=18080 src=172.17.0.3 dst=172.17.0.1 sport=8080 dport=61614 [ASSURED] mark=0 zone=0 use=2
+ipv4     2 tcp      6 108 TIME_WAIT src=172.17.0.3 dst=1.1.1.1 sport=38392 dport=80 src=1.1.1.1 dst=192.168.65.3 sport=80 dport=38392 [ASSURED] mark=0 zone=0 use=2
+ipv4     2 tcp      6 41 TIME_WAIT src=192.168.65.1 dst=172.17.0.3 sport=62704 dport=8080 src=172.17.0.3 dst=192.168.65.1 sport=8080 dport=62704 [ASSURED] mark=0 zone=0 use=2
+ipv4     2 tcp      6 74 TIME_WAIT src=192.168.65.1 dst=172.17.0.3 sport=20469 dport=8080 src=172.17.0.3 dst=192.168.65.1 sport=8080 dport=20469 [ASSURED] mark=0 zone=0 use=2
+ipv4     2 tcp      6 96 TIME_WAIT src=192.168.65.1 dst=172.17.0.3 sport=21336 dport=8080 src=172.17.0.3 dst=192.168.65.1 sport=8080 dport=21336 [ASSURED] mark=0 zone=0 use=2
+ipv4     2 tcp      6 119 TIME_WAIT src=127.0.0.1 dst=127.0.0.1 sport=63340 dport=18080 src=172.17.0.3 dst=172.17.0.1 sport=8080 dport=63340 [ASSURED] mark=0 zone=0 use=2
+ipv4     2 tcp      6 96 TIME_WAIT src=192.168.65.1 dst=172.17.0.3 sport=29425 dport=8080 src=172.17.0.3 dst=192.168.65.1 sport=8080 dport=29425 [ASSURED] mark=0 zone=0 use=2
+
+=== macOS listener for published port ===
+COMMAND     PID        USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+com.docke 29917 k.ankudinov  122u  IPv6 0x6cb479217d0cd50a      0t0  TCP *:18080 (LISTEN)

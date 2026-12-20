@@ -1,0 +1,93 @@
+container=b9183e7c368d pid=60572 id=b9183e7c368d1b0d7aa93b47592316ac33c09715d5e11a62cccf1731f0ef940d
+
+=== host PID 1 namespaces (Linux VM) ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+total 0
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 cgroup -> cgroup:[4026531835]
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 ipc -> ipc:[4026531839]
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 mnt -> mnt:[4026531832]
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 net -> net:[4026531833]
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 pid -> pid:[4026531836]
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 pid_for_children -> pid:[4026531836]
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 time -> time:[4026531834]
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 time_for_children -> time:[4026531834]
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 user -> user:[4026531837]
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 uts -> uts:[4026531838]
+
+/proc/1/ns/cgroup -> cgroup:[4026531835]
+/proc/1/ns/ipc -> ipc:[4026531839]
+/proc/1/ns/mnt -> mnt:[4026531832]
+/proc/1/ns/net -> net:[4026531833]
+/proc/1/ns/pid -> pid:[4026531836]
+/proc/1/ns/pid_for_children -> pid:[4026531836]
+/proc/1/ns/time -> time:[4026531834]
+/proc/1/ns/time_for_children -> time:[4026531834]
+/proc/1/ns/user -> user:[4026531837]
+/proc/1/ns/uts -> uts:[4026531838]
+
+=== container process namespaces ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+total 0
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 cgroup -> cgroup:[4026535979]
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 ipc -> ipc:[4026535977]
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 mnt -> mnt:[4026535975]
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 net -> net:[4026535980]
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 pid -> pid:[4026535978]
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 pid_for_children -> pid:[4026535978]
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 time -> time:[4026536109]
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 time_for_children -> time:[4026536109]
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 user -> user:[4026531837]
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 uts -> uts:[4026535976]
+
+/proc/60572/ns/cgroup -> cgroup:[4026535979]
+/proc/60572/ns/ipc -> ipc:[4026535977]
+/proc/60572/ns/mnt -> mnt:[4026535975]
+/proc/60572/ns/net -> net:[4026535980]
+/proc/60572/ns/pid -> pid:[4026535978]
+/proc/60572/ns/pid_for_children -> pid:[4026535978]
+/proc/60572/ns/time -> time:[4026536109]
+/proc/60572/ns/time_for_children -> time:[4026536109]
+/proc/60572/ns/user -> user:[4026531837]
+/proc/60572/ns/uts -> uts:[4026535976]
+
+=== comparison: same inode means shared namespace ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+cgroup host=cgroup:[4026531835] container=cgroup:[4026535979] ISOLATED
+ipc host=ipc:[4026531839] container=ipc:[4026535977] ISOLATED
+mnt host=mnt:[4026531832] container=mnt:[4026535975] ISOLATED
+net host=net:[4026531833] container=net:[4026535980] ISOLATED
+pid host=pid:[4026531836] container=pid:[4026535978] ISOLATED
+pid_for_children host=pid:[4026531836] container=pid:[4026535978] ISOLATED
+time host=time:[4026531834] container=time:[4026536109] ISOLATED
+time_for_children host=time:[4026531834] container=time:[4026536109] ISOLATED
+user host=user:[4026531837] container=user:[4026531837] SHARED
+uts host=uts:[4026531838] container=uts:[4026535976] ISOLATED
+
+=== inside container: /proc/1/ns and hostname/pid ===
+hostname=lab3-part-a
+pid1=pid:[4026535978]
+total 0
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 cgroup -> cgroup:[4026535979]
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 ipc -> ipc:[4026535977]
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 mnt -> mnt:[4026535975]
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 net -> net:[4026535980]
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 pid -> pid:[4026535978]
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 pid_for_children -> pid:[4026535978]
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 time -> time:[4026536109]
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 time_for_children -> time:[4026536109]
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 user -> user:[4026531837]
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 uts -> uts:[4026535976]
+
+/proc/1/ns/cgroup -> cgroup:[4026535979]
+/proc/1/ns/ipc -> ipc:[4026535977]
+/proc/1/ns/mnt -> mnt:[4026535975]
+/proc/1/ns/net -> net:[4026535980]
+/proc/1/ns/pid -> pid:[4026535978]
+/proc/1/ns/pid_for_children -> pid:[4026535978]
+/proc/1/ns/time -> time:[4026536109]
+/proc/1/ns/time_for_children -> time:[4026536109]
+/proc/1/ns/user -> user:[4026531837]
+/proc/1/ns/uts -> uts:[4026535976]
+
+cgroup_ns=cgroup:[4026535979]
+0::/

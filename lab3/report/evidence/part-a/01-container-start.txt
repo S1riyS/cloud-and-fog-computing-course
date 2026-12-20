@@ -1,0 +1,17 @@
+=== previous alpine attempt failed: httpd not found, exit 127 ===
+=== docker run lab3-part-a on lab-ubuntu:latest (linux/arm64) ===
+b9183e7c368d1b0d7aa93b47592316ac33c09715d5e11a62cccf1731f0ef940d
+
+=== docker ps ===
+CONTAINER ID                                                       IMAGE               COMMAND                                                                                                                                                                                                                                                                                   CREATED        STATUS        PORTS                                           NAMES
+b9183e7c368d1b0d7aa93b47592316ac33c09715d5e11a62cccf1731f0ef940d   lab-ubuntu:latest   "perl -MIO::Socket::INET -e '$s=IO::Socket::INET->new(LocalPort=>8080,Listen=>16,ReuseAddr=>1) or die $!; while($c=$s->accept){ while(<$c>){ last if /^\\r?$/ } print $c \"HTTP/1.1 200 OK\\r\\nContent-Length: 14\\r\\nConnection: close\\r\\n\\r\\nlab3-part-a-ok\\n\"; close $c; }'"   1 second ago   Up 1 second   0.0.0.0:18080->8080/tcp, [::]:18080->8080/tcp   lab3-part-a
+
+=== inspect identity ===
+Id=b9183e7c368d1b0d7aa93b47592316ac33c09715d5e11a62cccf1731f0ef940d Pid=60572 Status=running StartedAt=2026-12-20T13:50:10.479985926Z Memory=134217728 NanoCpus=500000000 PidsLimit=64 IP=172.17.0.3 Gateway=172.17.0.1 Mac=2a:1b:90:a5:1e:28
+
+=== curl published port ===
+HTTP/1.1 200 OK
+Content-Length: 14
+Connection: close
+
+lab3-part-a-ok

@@ -1,0 +1,16 @@
+=== docker node ls ===
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+4p8r0mrt5zc9iiwiqmvhbojve *   node1      Ready     Active         Leader           24.0.9
+pz021nz16va0qb5heojlfb1p1     node2      Ready     Active         Reachable        24.0.9
+0xc24kqpef53k04zs5pm9dwdr     node3      Ready     Active         Reachable        24.0.9
+ukz4sed0sc56cch37lx7nlrmy     node4      Ready     Active         Reachable        24.0.9
+ixeqexkru0pum0n4z98zs4uqv     node5      Ready     Active         Reachable        24.0.9
+6g6bpxr3lhk28gff165ztokge     node6      Ready     Active         Reachable        24.0.9
+
+=== raft / manager status ===
+Hostname=node1 Role=manager Availability=active Status=ready Addr=172.21.0.2 Manager=172.21.0.2:2377 Leader=true Reachability=reachable
+Hostname=node2 Role=manager Availability=active Status=ready Addr=172.21.0.3 Manager=172.21.0.3:2377 Leader=false Reachability=reachable
+Hostname=node3 Role=manager Availability=active Status=ready Addr=172.21.0.4 Manager=172.21.0.4:2377 Leader=false Reachability=reachable
+Hostname=node4 Role=manager Availability=active Status=ready Addr=172.21.0.5 Manager=172.21.0.5:2377 Leader=false Reachability=reachable
+Hostname=node5 Role=manager Availability=active Status=ready Addr=172.21.0.6 Manager=172.21.0.6:2377 Leader=false Reachability=reachable
+Hostname=node6 Role=manager Availability=active Status=ready Addr=172.21.0.7 Manager=172.21.0.7:2377 Leader=false Reachability=reachable

@@ -1,0 +1,176 @@
+=== C3: rolling update shop_frontend to broken v2 ===
+update start 2026-12-20T14:27:37Z epoch=1797776857.389071
+image yourrepo/flask-counter:v2 could not be accessed on a registry to record
+its digest. Each node will access yourrepo/flask-counter:v2 independently,
+possibly leading to different nodes running different
+versions of the image.
+
+shop_frontend
+overall progress: 0 out of 3 tasks
+1/3:  
+2/3:  
+3/3:  
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 0 out of 3 tasks
+overall progress: 1 out of 3 tasks
+service update paused: update paused due to failure or early termination of task qkhbm6ne2s7j9patowjkaiak9
+update_cmd_exit=1
+
+----- t+11.463s poll 1 -----
+Image=yourrepo/flask-counter:v2 Update={"State":"paused","StartedAt":"2026-12-20T14:27:40.066370257Z","Message":"update paused due to failure or early termination of task qkhbm6ne2s7j9patowjkaiak9"}
+
+ID                          NAME                  IMAGE                       NODE      DESIRED STATE   CURRENT STATE                      ERROR                       PORTS
+svcrsn27n5zisis717g9128uw   shop_frontend.1       yourrepo/flask-counter:v2   node1     Ready           Preparing less than a second ago                               
+qkhbm6ne2s7j9patowjkaiak9    \_ shop_frontend.1   yourrepo/flask-counter:v2   node1     Shutdown        Failed less than a second ago      "task: non-zero exit (1)"   
+u9oxckmc0gkycd6pckldys4zg    \_ shop_frontend.1   yourrepo/flask-counter:v1   node5     Shutdown        Running about a minute ago                                     
+w4m3sqicv2d3yc283bkm9gu7y   shop_frontend.2       yourrepo/flask-counter:v2   node5     Running         Preparing less than a second ago                               
+74kku4q94j75m9y0wneiogdq9    \_ shop_frontend.2   yourrepo/flask-counter:v1   node6     Running         Running about a minute ago                                     
+om3ylzjx4t643bo32y0pdx28f   shop_frontend.3       yourrepo/flask-counter:v1   node4     Running         Running about a minute ago                                     
+
+ID             NAME                     MODE         REPLICAS   IMAGE                       PORTS
+uqhmi50oty98   shop_frontend            replicated   3/3        yourrepo/flask-counter:v2   *:8080->5000/tcp
+k08sfz6do319   shop_payment-processor   replicated   2/2        yourrepo/payment-stub:v1    
+fkgzzlmra89w   shop_redis               replicated   1/1        redis:7-alpine              
+
+update_state=paused
+EVENT update paused at t+11.463s
+
+=== wait 15s to confirm no automatic rollback ===
+after wait 2026-12-20T14:28:04Z
+
+ID:		uqhmi50oty98gajxuvnulbnj2
+Name:		shop_frontend
+Labels:
+ com.docker.stack.image=yourrepo/flask-counter:v1
+ com.docker.stack.namespace=shop
+Service Mode:	Replicated
+ Replicas:	3
+UpdateStatus:
+ State:		paused
+ Started:	24 seconds ago
+ Message:	update paused due to failure or early termination of task qkhbm6ne2s7j9patowjkaiak9
+Placement:
+UpdateConfig:
+ Parallelism:	1
+ On failure:	pause
+ Monitoring Period: 5s
+ Max failure ratio: 0
+ Update order:      start-first
+RollbackConfig:
+ Parallelism:	1
+ On failure:	pause
+ Monitoring Period: 5s
+ Max failure ratio: 0
+ Rollback order:    stop-first
+ContainerSpec:
+ Image:		yourrepo/flask-counter:v2
+Resources:
+Networks: shop_backend 
+Endpoint Mode:	vip
+Ports:
+ PublishedPort = 8080
+  Protocol = tcp
+  TargetPort = 5000
+  PublishMode = ingress 
+
+
+Image=yourrepo/flask-counter:v2 Previous=yourrepo/flask-counter:v1 Update={"State":"paused","StartedAt":"2026-12-20T14:27:40.066370257Z","Message":"update paused due to failure or early termination of task qkhbm6ne2s7j9patowjkaiak9"}
+
+ID                          NAME                  IMAGE                       NODE      DESIRED STATE   CURRENT STATE                      ERROR                       PORTS
+pcl9gmlphm2j03wqzrk9sv5yv   shop_frontend.1       yourrepo/flask-counter:v2   node1     Ready           Ready less than a second ago                                   
+yp3r6bzkpvfhl0igly0hk4pc0    \_ shop_frontend.1   yourrepo/flask-counter:v2   node5     Shutdown        Failed 4 seconds ago               "task: non-zero exit (1)"   
+svcrsn27n5zisis717g9128uw    \_ shop_frontend.1   yourrepo/flask-counter:v2   node1     Shutdown        Failed 10 seconds ago              "task: non-zero exit (1)"   
+qkhbm6ne2s7j9patowjkaiak9    \_ shop_frontend.1   yourrepo/flask-counter:v2   node1     Shutdown        Failed 15 seconds ago              "task: non-zero exit (1)"   
+u9oxckmc0gkycd6pckldys4zg    \_ shop_frontend.1   yourrepo/flask-counter:v1   node5     Shutdown        Shutdown 2 seconds ago                                         
+eroer7mpevb27iq6fob7awvif   shop_frontend.2       yourrepo/flask-counter:v2   node6     Ready           Preparing less than a second ago                               
+rhzhylw3sujt0a6ajpwfzyssm    \_ shop_frontend.2   yourrepo/flask-counter:v2   node6     Shutdown        Failed less than a second ago      "task: non-zero exit (1)"   
+lxvzo4ucnpu09utv8bfx9ykmo    \_ shop_frontend.2   yourrepo/flask-counter:v2   node6     Shutdown        Failed 6 seconds ago               "task: non-zero exit (1)"   
+w4m3sqicv2d3yc283bkm9gu7y    \_ shop_frontend.2   yourrepo/flask-counter:v2   node5     Shutdown        Failed 11 seconds ago              "task: non-zero exit (1)"   
+74kku4q94j75m9y0wneiogdq9    \_ shop_frontend.2   yourrepo/flask-counter:v1   node6     Shutdown        Running about a minute ago                                     
+om3ylzjx4t643bo32y0pdx28f   shop_frontend.3       yourrepo/flask-counter:v1   node4     Running         Running about a minute ago                                     
+
+ID             NAME                     MODE         REPLICAS   IMAGE                       PORTS
+uqhmi50oty98   shop_frontend            replicated   2/3        yourrepo/flask-counter:v2   *:8080->5000/tcp
+k08sfz6do319   shop_payment-processor   replicated   2/2        yourrepo/payment-stub:v1    
+fkgzzlmra89w   shop_redis               replicated   1/1        redis:7-alpine              
+
+=== HTTP during paused update ===
+frontend host=7f7635080a16 node= path=/
+frontend host=7f7635080a16 node= path=/
+frontend host=7f7635080a16 node= path=/
+frontend host=7f7635080a16 node= path=/
+frontend host=7f7635080a16 node= path=/
+frontend host=7f7635080a16 node= path=/
+
+=== failed v2 task logs if any ===
+ID                          NAME                  IMAGE                       NODE      DESIRED STATE   CURRENT STATE                ERROR                       PORTS
+yp3r6bzkpvfhl0igly0hk4pc0   shop_frontend.1       yourrepo/flask-counter:v2   node5     Shutdown        Failed 5 seconds ago         "task: non-zero exit (1)"   
+svcrsn27n5zisis717g9128uw    \_ shop_frontend.1   yourrepo/flask-counter:v2   node1     Shutdown        Failed 10 seconds ago        "task: non-zero exit (1)"   
+qkhbm6ne2s7j9patowjkaiak9    \_ shop_frontend.1   yourrepo/flask-counter:v2   node1     Shutdown        Failed 16 seconds ago        "task: non-zero exit (1)"   
+u9oxckmc0gkycd6pckldys4zg    \_ shop_frontend.1   yourrepo/flask-counter:v1   node5     Shutdown        Shutdown 2 seconds ago                                   
+rhzhylw3sujt0a6ajpwfzyssm   shop_frontend.2       yourrepo/flask-counter:v2   node6     Shutdown        Failed 1 second ago          "task: non-zero exit (1)"   
+lxvzo4ucnpu09utv8bfx9ykmo    \_ shop_frontend.2   yourrepo/flask-counter:v2   node6     Shutdown        Failed 6 seconds ago         "task: non-zero exit (1)"   
+w4m3sqicv2d3yc283bkm9gu7y    \_ shop_frontend.2   yourrepo/flask-counter:v2   node5     Shutdown        Failed 11 seconds ago        "task: non-zero exit (1)"   
+74kku4q94j75m9y0wneiogdq9    \_ shop_frontend.2   yourrepo/flask-counter:v1   node6     Shutdown        Running about a minute ago                               
+
+--- node1 frontend containers ---
+78700181535e yourrepo/flask-counter:v2 Created shop_frontend.1.pcl9gmlphm2j03wqzrk9sv5yv
+ffeb170580a0 yourrepo/flask-counter:v2 Exited (1) 10 seconds ago shop_frontend.1.svcrsn27n5zisis717g9128uw
+09458e463384 yourrepo/flask-counter:v2 Exited (1) 16 seconds ago shop_frontend.1.qkhbm6ne2s7j9patowjkaiak9
+--- node2 frontend containers ---
+--- node3 frontend containers ---
+--- node4 frontend containers ---
+7f7635080a16 yourrepo/flask-counter:v1 Up 11 minutes shop_frontend.3.om3ylzjx4t643bo32y0pdx28f
+--- node5 frontend containers ---
+164b23013aa5 yourrepo/flask-counter:v2 Exited (1) 5 seconds ago shop_frontend.1.yp3r6bzkpvfhl0igly0hk4pc0
+c6608eb23b0e yourrepo/flask-counter:v2 Exited (1) 12 seconds ago shop_frontend.2.w4m3sqicv2d3yc283bkm9gu7y
+27c0590ead3d yourrepo/flask-counter:v1 Exited (137) 3 seconds ago shop_frontend.1.u9oxckmc0gkycd6pckldys4zg
+--- node6 frontend containers ---
+667788d411fc yourrepo/flask-counter:v2 Exited (1) 1 second ago shop_frontend.2.rhzhylw3sujt0a6ajpwfzyssm
+9ef0f79f9a05 yourrepo/flask-counter:v2 Exited (1) 6 seconds ago shop_frontend.2.lxvzo4ucnpu09utv8bfx9ykmo
+9c8e8099efd7 yourrepo/flask-counter:v1 Up 11 minutes shop_frontend.2.74kku4q94j75m9y0wneiogdq9
+
+=== C3 timing ===
+update_epoch=1797776857.389071
+pause_epoch=1797776868.8525162
+pause_seconds= 11.463

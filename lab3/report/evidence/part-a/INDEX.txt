@@ -1,0 +1,18 @@
+Part A evidence index
+Container: lab3-part-a
+All files are raw command transcripts from this run.
+
+00-stand.txt                         Docker Desktop / Linux VM / cgroup v2 / overlayfs snapshotter
+01-container-start.txt               start of lab3-part-a, published 18080->8080
+02-namespaces.txt                    /proc/<pid>/ns for VM PID 1 and container PID
+03-cgroups-before.txt                cgroup v2 path and original limits inside/outside
+04-overlay-layers.txt                overlay merged/upper/lower/work; probe file lands in upper
+05-cgroup-live-change.txt            live write of memory.max and cpu.max; CPU throttle proof
+05b-cgroup-memory-swap-followup.txt  swap disabled; 80MiB allocation OOMKilled exit 137
+06-network-veth-bridge.txt           eth0 iflink -> vetha90e78c -> docker0
+07-iptables-nat-filter.txt           concrete NAT/filter rules created by dockerd
+08-nftables-ruleset.txt              nftables backend of those iptables rules, before DNAT hit
+08b-nftables-after-dnat.txt          same nftables after VM published-port requests
+09-network-traffic-counters.txt      container routes, MASQUERADE, conntrack
+10-dnat-from-vm-and-macos-proxy.txt  DNAT counters 0->2 from VM; macOS com.docker listens :18080
+11-final-container-state.txt         same PID after live limit changes

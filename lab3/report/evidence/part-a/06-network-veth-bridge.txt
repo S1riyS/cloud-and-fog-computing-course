@@ -1,0 +1,93 @@
+container pid=60572 id=b9183e7c368d1b0d7aa93b47592316ac33c09715d5e11a62cccf1731f0ef940d ip=172.17.0.3 published=18080->8080
+
+=== inside container: interfaces, routes, iflink ===
+hostname=lab3-part-a
+
+--- /proc/net/dev ---
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ tunl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+gretap0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+erspan0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip_vti0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6_vti0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  sit0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6tnl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+ip6gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+  eth0:    3086      48    0    0    0     0          0         0     1485      21    0    0    0     0       0          0
+
+--- ip addr ---
+
+--- ip route ---
+
+--- eth0 iflink/ifindex ---
+sh: 1: ip: not found
+sh: 1: ip: not found
+ifindex=11
+iflink=56
+mac=2a:1b:90:a5:1e:28
+
+=== VM: veth peer matching container eth0 iflink ===
+container eth0 iflink=56
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+--- matching ifindex on VM ---
+56: vetha90e78c@if11: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 65535 qdisc noqueue master docker0 state UP mode DEFAULT group default \    link/ether 16:df:1b:2f:1e:13 brd ff:ff:ff:ff:ff:ff link-netnsid 6
+
+--- all veth ---
+15: services1@if11: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default \    link/ether 36:a0:2b:23:ac:5d brd ff:ff:ff:ff:ff:ff link-netns services
+21: vethf1bbffc@if11: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-9838d7ce5b41 state UP mode DEFAULT group default \    link/ether b6:4c:67:41:e1:1f brd ff:ff:ff:ff:ff:ff link-netnsid 1
+22: veth6a080c8@if11: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-9838d7ce5b41 state UP mode DEFAULT group default \    link/ether 76:6b:2e:47:ab:f2 brd ff:ff:ff:ff:ff:ff link-netnsid 2
+24: veth9ac278c@if11: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-9ecbcb6a2b4b state UP mode DEFAULT group default \    link/ether fe:58:ff:cd:9c:52 brd ff:ff:ff:ff:ff:ff link-netnsid 4
+26: veth8763ab6@if11: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-9ecbcb6a2b4b state UP mode DEFAULT group default \    link/ether 36:5f:2d:3f:13:c0 brd ff:ff:ff:ff:ff:ff link-netnsid 3
+41: veth84f844e@if11: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 65535 qdisc noqueue master docker0 state UP mode DEFAULT group default \    link/ether 9e:1f:d4:ee:2e:e9 brd ff:ff:ff:ff:ff:ff link-netnsid 5
+56: vetha90e78c@if11: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 65535 qdisc noqueue master docker0 state UP mode DEFAULT group default \    link/ether 16:df:1b:2f:1e:13 brd ff:ff:ff:ff:ff:ff link-netnsid 6
+97: veth264fb98@if11: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 65535 qdisc noqueue master docker0 state UP mode DEFAULT group default \    link/ether 86:8b:81:1e:87:e1 brd ff:ff:ff:ff:ff:ff link-netnsid 7
+
+--- bridge links ---
+21: vethf1bbffc@ip6_vti0: <BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN> mtu 1500 master br-9838d7ce5b41 state forwarding priority 32 cost 2 
+22: veth6a080c8@ip6_vti0: <BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN> mtu 1500 master br-9838d7ce5b41 state forwarding priority 32 cost 2 
+24: veth9ac278c@ip6_vti0: <BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN> mtu 1500 master br-9ecbcb6a2b4b state forwarding priority 32 cost 2 
+26: veth8763ab6@ip6_vti0: <BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN> mtu 1500 master br-9ecbcb6a2b4b state forwarding priority 32 cost 2 
+41: veth84f844e@ip6_vti0: <BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN> mtu 65535 master docker0 state forwarding priority 32 cost 2 
+56: vetha90e78c@ip6_vti0: <BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN> mtu 65535 master docker0 state forwarding priority 32 cost 2 
+97: veth264fb98@ip6_vti0: <BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN> mtu 65535 master docker0 state forwarding priority 32 cost 2 
+
+--- docker0 ---
+16: docker0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 65535 qdisc noqueue state UP group default 
+    link/ether 1a:22:4f:20:55:aa brd ff:ff:ff:ff:ff:ff
+    inet 172.17.0.1/16 brd 172.17.255.255 scope global docker0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::1822:4fff:fe20:55aa/64 scope link 
+       valid_lft forever preferred_lft forever
+
+--- docker0 ports ---
+total 0
+lrwxrwxrwx 1 root root 0 Dec 20 13:51 veth264fb98 -> ../../veth264fb98/brport
+lrwxrwxrwx 1 root root 0 Dec 20 13:51 veth84f844e -> ../../veth84f844e/brport
+lrwxrwxrwx 1 root root 0 Dec 20 13:50 vetha90e78c -> ../../vetha90e78c/brport
+
+=== packet path summary candidates ===
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+veth=vetha90e78c
+
+--- veth details ---
+56: vetha90e78c@if11: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 65535 qdisc noqueue master docker0 state UP mode DEFAULT group default 
+    link/ether 16:df:1b:2f:1e:13 brd ff:ff:ff:ff:ff:ff link-netnsid 6 promiscuity 1  allmulti 1 minmtu 68 maxmtu 65535 
+    veth 
+    bridge_slave state forwarding priority 32 cost 2 hairpin on guard off root_block off fastleave off learning on flood on port_id 0x8002 port_no 0x2 designated_port 32770 designated_cost 0 designated_bridge 8000.1a:22:4f:20:55:aa designated_root 8000.1a:22:4f:20:55:aa hold_timer    0.00 message_age_timer    0.00 forward_delay_timer    0.00 topology_change_ack 0 config_pending 0 proxy_arp off proxy_arp_wifi off mcast_router 1 mcast_fast_leave off mcast_flood on bcast_flood on mcast_to_unicast off neigh_suppress off group_fwd_mask 0 group_fwd_mask_str 0x0 vlan_tunnel off isolated off locked off addrgenmode eui64 numtxqueues 12 numrxqueues 12 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 
+
+--- master ---
+16
+addr_assign_type
+addr_len
+address
+brforward
+bridge
+brif
+broadcast
+carrier
+carrier_changes
+carrier_down_count
+master_name=docker0

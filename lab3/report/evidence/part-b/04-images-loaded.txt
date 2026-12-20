@@ -1,0 +1,5 @@
+=== images on node1 ===
+REPOSITORY               TAG        IMAGE ID       CREATED          SIZE
+yourrepo/flask-counter   v1         c6ce46aa7ec9   14 seconds ago   59MB
+yourrepo/payment-stub    v1         51882d7587b7   14 seconds ago   59MB
+redis                    7-alpine   eab78b9649d5   5 weeks ago      39.9MB

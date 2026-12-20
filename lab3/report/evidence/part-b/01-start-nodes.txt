@@ -1,0 +1,22 @@
+=== start nodes 2-6 ===
+53213fc7faf86f1640a3c0052a5d47562f2906a784d0970cc1fbfeadf581e3b7
+f89cd7e0474851c8be1f9c2aabd1894371c192d9929c488c5717e71e03c94ad3
+72a7230caeaa08ac74333f5c444965e1c5e985797933c5b5c82ab68dbe368c53
+87a4a8d61bc56e81116187a4dc7dab442baae96c21745fcb27cdc35d021720fb
+af0b59f7f7f0d7abd55baa66c504ea6833ba5f4069e0511cd2144ad688d70f63
+=== node containers ===
+NAMES        STATUS          NETWORKS
+lab3-node6   Up 16 seconds   lab3-swarm
+lab3-node5   Up 16 seconds   lab3-swarm
+lab3-node4   Up 16 seconds   lab3-swarm
+lab3-node3   Up 16 seconds   lab3-swarm
+lab3-node2   Up 17 seconds   lab3-swarm
+lab3-node1   Up 39 seconds   lab3-swarm
+
+=== node IPs and storage drivers ===
+node1 ip=172.21.0.2 driver=overlay2
+node2 ip=172.21.0.3 driver=overlay2
+node3 ip=172.21.0.4 driver=overlay2
+node4 ip=172.21.0.5 driver=overlay2
+node5 ip=172.21.0.6 driver=overlay2
+node6 ip=172.21.0.7 driver=overlay2

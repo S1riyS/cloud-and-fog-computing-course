@@ -1,0 +1,17 @@
+Part B evidence index
+00-prep-node1.txt                      first DinD node, overlay2
+01-start-nodes.txt                     six nodes, IPs, overlay2
+02-swarm-init-join.txt                 swarm init, manager join tokens, node ls
+03-node-raft-status.txt                6 managers, node1 Leader
+04-images-loaded.txt                   redis/frontend/payment loaded into nodes
+05-deploy-original-stack.txt           original stack: redis 0/1
+06-trap-redis-pending.txt              constraint node.role == worker, no suitable node
+07-deploy-fixed-stack.txt              redis on manager, stack 3/3 2/2 1/1
+08-service-discovery-dns.txt           127.0.0.11, redis/frontend VIPs
+09-network-inspect-overlay-ingress.txt shop_backend + ingress overlay
+10-vxlan-interfaces.txt                UDP 4789, default netns has no vxlan
+11-routing-mesh.txt                    :8080 on every node hits all 3 frontend replicas
+12-overlay-netns-vxlan.txt             vxlan0 in overlay netns, br0
+13-vxlan-vni-ingress-sbox.txt          VNI 4097/4096, DOCKER-INGRESS DNAT 8080
+14-vxlan-sysfs.txt                     vxlan sysfs
+stack.original.yml / stack.fixed.yml
