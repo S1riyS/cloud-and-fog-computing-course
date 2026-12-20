@@ -1,0 +1,395 @@
+2026-12-20 13:50:45,445 [INFO] START: Lab 5 workload execution started.
+2026-12-20 13:50:45,445 [INFO] START: generator oom_score_adj set to -800 so the log can finish.
+2026-12-20 13:50:45,447 [INFO] STATE BEFORE: pod snapshot
+2026-12-20 13:50:45,447 [INFO] STATE BEFORE: NAME QOS PHASE READY RESTARTS STATE LAST_REASON EXIT PIDS
+2026-12-20 13:50:45,591 [INFO] STATE BEFORE: qos-guaranteed-pod Guaranteed Running ready=True restarts=0 state=running last=- exit=- pids=14447
+2026-12-20 13:50:45,591 [INFO] STATE BEFORE: qos-burstable-pod Burstable Running ready=True restarts=0 state=running last=- exit=- pids=14410
+2026-12-20 13:50:45,591 [INFO] STATE BEFORE: qos-besteffort-pod BestEffort Running ready=True restarts=0 state=running last=- exit=- pids=14406
+2026-12-20 13:50:45,592 [INFO] STATE BEFORE: MemoryPressure=False DiskPressure=False PIDPressure=False Ready=True
+2026-12-20 13:50:45,592 [INFO] STATE BEFORE: MemAvailable=5157 MB
+2026-12-20 13:50:45,592 [INFO] START: CPU stress test initiated with 6 workers.
+2026-12-20 13:50:45,592 [INFO] START: Combined CPU and memory stress test initiated.
+2026-12-20 13:50:45,598 [INFO] START: Memory stress test initiated.
+2026-12-20 13:50:45,649 [INFO] [INFO] Allocated chunk 1 (128 MB). Total: 128 MB
+2026-12-20 13:50:45,828 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:50:45,829 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:50:45,829 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:50:45,829 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:50:45,830 [INFO] STATE LOAD: MemAvailable=5028 MB
+2026-12-20 13:50:46,893 [INFO] [INFO] Allocated chunk 2 (128 MB). Total: 256 MB
+2026-12-20 13:50:47,092 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:50:47,093 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:50:47,093 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:50:47,093 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:50:47,094 [INFO] STATE LOAD: MemAvailable=4907 MB
+2026-12-20 13:50:48,161 [INFO] [INFO] Allocated chunk 3 (128 MB). Total: 384 MB
+2026-12-20 13:50:48,300 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:50:48,301 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:50:48,301 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:50:48,301 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:50:48,303 [INFO] STATE LOAD: MemAvailable=4761 MB
+2026-12-20 13:50:49,373 [INFO] [INFO] Allocated chunk 4 (128 MB). Total: 512 MB
+2026-12-20 13:50:49,492 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:50:49,492 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:50:49,492 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:50:49,492 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:50:49,492 [INFO] STATE LOAD: MemAvailable=4637 MB
+2026-12-20 13:50:49,494 [INFO] STATE LOAD: pod snapshot
+2026-12-20 13:50:49,494 [INFO] STATE LOAD: NAME QOS PHASE READY RESTARTS STATE LAST_REASON EXIT PIDS
+2026-12-20 13:50:49,778 [INFO] STATE LOAD: qos-guaranteed-pod Guaranteed Running ready=True restarts=0 state=running last=- exit=- pids=14447
+2026-12-20 13:50:49,778 [INFO] STATE LOAD: qos-burstable-pod Burstable Running ready=True restarts=0 state=running last=- exit=- pids=14410
+2026-12-20 13:50:49,778 [INFO] STATE LOAD: qos-besteffort-pod BestEffort Running ready=True restarts=0 state=running last=- exit=- pids=14406
+2026-12-20 13:50:49,778 [INFO] STATE LOAD: MemoryPressure=False DiskPressure=False PIDPressure=False Ready=True
+2026-12-20 13:50:49,779 [INFO] STATE LOAD: MemAvailable=4628 MB
+2026-12-20 13:50:50,861 [INFO] [INFO] Allocated chunk 5 (128 MB). Total: 640 MB
+2026-12-20 13:50:50,981 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:50:50,982 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:50:50,984 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:50:50,984 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:50:50,987 [INFO] STATE LOAD: MemAvailable=4490 MB
+2026-12-20 13:50:52,069 [INFO] [INFO] Allocated chunk 6 (128 MB). Total: 768 MB
+2026-12-20 13:50:52,200 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:50:52,201 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:50:52,201 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:50:52,201 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:50:52,203 [INFO] STATE LOAD: MemAvailable=4359 MB
+2026-12-20 13:50:53,272 [INFO] [INFO] Allocated chunk 7 (128 MB). Total: 896 MB
+2026-12-20 13:50:53,401 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:50:53,402 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:50:53,402 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:50:53,402 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:50:53,403 [INFO] STATE LOAD: MemAvailable=4234 MB
+2026-12-20 13:50:54,482 [INFO] [INFO] Allocated chunk 8 (128 MB). Total: 1024 MB
+2026-12-20 13:50:54,616 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:50:54,617 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:50:54,617 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:50:54,617 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:50:54,620 [INFO] STATE LOAD: MemAvailable=4114 MB
+2026-12-20 13:50:54,623 [INFO] STATE LOAD: pod snapshot
+2026-12-20 13:50:54,623 [INFO] STATE LOAD: NAME QOS PHASE READY RESTARTS STATE LAST_REASON EXIT PIDS
+2026-12-20 13:50:54,931 [INFO] STATE LOAD: qos-guaranteed-pod Guaranteed Running ready=True restarts=0 state=running last=- exit=- pids=14447
+2026-12-20 13:50:54,933 [INFO] STATE LOAD: qos-burstable-pod Burstable Running ready=True restarts=0 state=running last=- exit=- pids=14410
+2026-12-20 13:50:54,933 [INFO] STATE LOAD: qos-besteffort-pod BestEffort Running ready=True restarts=0 state=running last=- exit=- pids=14406
+2026-12-20 13:50:54,933 [INFO] STATE LOAD: MemoryPressure=False DiskPressure=False PIDPressure=False Ready=True
+2026-12-20 13:50:54,935 [INFO] STATE LOAD: MemAvailable=4075 MB
+2026-12-20 13:50:56,020 [INFO] [INFO] Allocated chunk 9 (128 MB). Total: 1152 MB
+2026-12-20 13:50:56,169 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:50:56,170 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:50:56,170 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:50:56,170 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:50:56,172 [INFO] STATE LOAD: MemAvailable=3951 MB
+2026-12-20 13:50:57,262 [INFO] [INFO] Allocated chunk 10 (128 MB). Total: 1280 MB
+2026-12-20 13:50:57,391 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:50:57,392 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:50:57,392 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:50:57,392 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:50:57,394 [INFO] STATE LOAD: MemAvailable=3831 MB
+2026-12-20 13:50:58,498 [INFO] [INFO] Allocated chunk 11 (128 MB). Total: 1408 MB
+2026-12-20 13:50:58,614 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:50:58,615 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:50:58,615 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:50:58,615 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:50:58,616 [INFO] STATE LOAD: MemAvailable=3697 MB
+2026-12-20 13:50:59,712 [INFO] [INFO] Allocated chunk 12 (128 MB). Total: 1536 MB
+2026-12-20 13:50:59,836 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:50:59,837 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:50:59,837 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:50:59,837 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:50:59,839 [INFO] STATE LOAD: MemAvailable=3571 MB
+2026-12-20 13:50:59,840 [INFO] STATE LOAD: pod snapshot
+2026-12-20 13:50:59,840 [INFO] STATE LOAD: NAME QOS PHASE READY RESTARTS STATE LAST_REASON EXIT PIDS
+2026-12-20 13:51:00,216 [INFO] STATE LOAD: qos-guaranteed-pod Guaranteed Running ready=True restarts=0 state=running last=- exit=- pids=14447
+2026-12-20 13:51:00,217 [INFO] STATE LOAD: qos-burstable-pod Burstable Running ready=True restarts=0 state=running last=- exit=- pids=14410
+2026-12-20 13:51:00,217 [INFO] STATE LOAD: qos-besteffort-pod BestEffort Running ready=True restarts=0 state=running last=- exit=- pids=14406
+2026-12-20 13:51:00,217 [INFO] STATE LOAD: MemoryPressure=False DiskPressure=False PIDPressure=False Ready=True
+2026-12-20 13:51:00,218 [INFO] STATE LOAD: MemAvailable=3537 MB
+2026-12-20 13:51:01,310 [INFO] [INFO] Allocated chunk 13 (128 MB). Total: 1664 MB
+2026-12-20 13:51:01,441 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:01,442 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:01,443 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:01,443 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:01,445 [INFO] STATE LOAD: MemAvailable=3427 MB
+2026-12-20 13:51:02,552 [INFO] [INFO] Allocated chunk 14 (128 MB). Total: 1792 MB
+2026-12-20 13:51:02,669 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:02,670 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:02,670 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:02,670 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:02,672 [INFO] STATE LOAD: MemAvailable=3294 MB
+2026-12-20 13:51:03,788 [INFO] [INFO] Allocated chunk 15 (128 MB). Total: 1920 MB
+2026-12-20 13:51:03,907 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:03,909 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:03,909 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:03,909 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:03,911 [INFO] STATE LOAD: MemAvailable=3159 MB
+2026-12-20 13:51:05,017 [INFO] [INFO] Allocated chunk 16 (128 MB). Total: 2048 MB
+2026-12-20 13:51:05,163 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:05,164 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:05,164 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:05,164 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:05,166 [INFO] STATE LOAD: MemAvailable=3032 MB
+2026-12-20 13:51:05,167 [INFO] STATE LOAD: pod snapshot
+2026-12-20 13:51:05,167 [INFO] STATE LOAD: NAME QOS PHASE READY RESTARTS STATE LAST_REASON EXIT PIDS
+2026-12-20 13:51:05,512 [INFO] STATE LOAD: qos-guaranteed-pod Guaranteed Running ready=True restarts=0 state=running last=- exit=- pids=14447
+2026-12-20 13:51:05,513 [INFO] STATE LOAD: qos-burstable-pod Burstable Running ready=True restarts=0 state=running last=- exit=- pids=14410
+2026-12-20 13:51:05,513 [INFO] STATE LOAD: qos-besteffort-pod BestEffort Running ready=True restarts=0 state=running last=- exit=- pids=14406
+2026-12-20 13:51:05,513 [INFO] STATE LOAD: MemoryPressure=False DiskPressure=False PIDPressure=False Ready=True
+2026-12-20 13:51:05,516 [INFO] STATE LOAD: MemAvailable=3047 MB
+2026-12-20 13:51:06,613 [INFO] [INFO] Allocated chunk 17 (128 MB). Total: 2176 MB
+2026-12-20 13:51:06,787 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:06,787 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:06,787 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:06,787 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:06,788 [INFO] STATE LOAD: MemAvailable=2911 MB
+2026-12-20 13:51:07,894 [INFO] [INFO] Allocated chunk 18 (128 MB). Total: 2304 MB
+2026-12-20 13:51:08,071 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:08,072 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:08,072 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:08,072 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:08,075 [INFO] STATE LOAD: MemAvailable=2782 MB
+2026-12-20 13:51:09,179 [INFO] [INFO] Allocated chunk 19 (128 MB). Total: 2432 MB
+2026-12-20 13:51:09,302 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:09,302 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:09,302 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:09,302 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:09,304 [INFO] STATE LOAD: MemAvailable=2660 MB
+2026-12-20 13:51:10,404 [INFO] [INFO] Allocated chunk 20 (128 MB). Total: 2560 MB
+2026-12-20 13:51:10,557 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:10,559 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:10,562 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:10,562 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:10,564 [INFO] STATE LOAD: MemAvailable=2546 MB
+2026-12-20 13:51:10,565 [INFO] STATE LOAD: pod snapshot
+2026-12-20 13:51:10,565 [INFO] STATE LOAD: NAME QOS PHASE READY RESTARTS STATE LAST_REASON EXIT PIDS
+2026-12-20 13:51:10,929 [INFO] STATE LOAD: qos-guaranteed-pod Guaranteed Running ready=True restarts=0 state=running last=- exit=- pids=14447
+2026-12-20 13:51:10,931 [INFO] STATE LOAD: qos-burstable-pod Burstable Running ready=True restarts=0 state=running last=- exit=- pids=14410
+2026-12-20 13:51:10,931 [INFO] STATE LOAD: qos-besteffort-pod BestEffort Running ready=True restarts=0 state=running last=- exit=- pids=14406
+2026-12-20 13:51:10,931 [INFO] STATE LOAD: MemoryPressure=False DiskPressure=False PIDPressure=False Ready=True
+2026-12-20 13:51:10,933 [INFO] STATE LOAD: MemAvailable=2561 MB
+2026-12-20 13:51:12,026 [INFO] [INFO] Allocated chunk 21 (128 MB). Total: 2688 MB
+2026-12-20 13:51:12,143 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:12,144 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:12,144 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:12,144 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:12,145 [INFO] STATE LOAD: MemAvailable=2432 MB
+2026-12-20 13:51:13,247 [INFO] [INFO] Allocated chunk 22 (128 MB). Total: 2816 MB
+2026-12-20 13:51:13,377 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:13,378 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:13,378 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:13,378 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:13,380 [INFO] STATE LOAD: MemAvailable=2319 MB
+2026-12-20 13:51:14,485 [INFO] [INFO] Allocated chunk 23 (128 MB). Total: 2944 MB
+2026-12-20 13:51:14,605 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:14,607 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:14,607 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:14,607 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:14,608 [INFO] STATE LOAD: MemAvailable=2193 MB
+2026-12-20 13:51:15,712 [INFO] [INFO] Allocated chunk 24 (128 MB). Total: 3072 MB
+2026-12-20 13:51:15,838 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:15,839 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:15,839 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:15,839 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:15,841 [INFO] STATE LOAD: MemAvailable=2070 MB
+2026-12-20 13:51:15,842 [INFO] STATE LOAD: pod snapshot
+2026-12-20 13:51:15,842 [INFO] STATE LOAD: NAME QOS PHASE READY RESTARTS STATE LAST_REASON EXIT PIDS
+2026-12-20 13:51:16,216 [INFO] STATE LOAD: qos-guaranteed-pod Guaranteed Running ready=True restarts=0 state=running last=- exit=- pids=14447
+2026-12-20 13:51:16,216 [INFO] STATE LOAD: qos-burstable-pod Burstable Running ready=True restarts=0 state=running last=- exit=- pids=14410
+2026-12-20 13:51:16,216 [INFO] STATE LOAD: qos-besteffort-pod BestEffort Running ready=True restarts=0 state=running last=- exit=- pids=14406
+2026-12-20 13:51:16,216 [INFO] STATE LOAD: MemoryPressure=False DiskPressure=False PIDPressure=False Ready=True
+2026-12-20 13:51:16,218 [INFO] STATE LOAD: MemAvailable=2087 MB
+2026-12-20 13:51:17,320 [INFO] [INFO] Allocated chunk 25 (128 MB). Total: 3200 MB
+2026-12-20 13:51:17,484 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:17,485 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:17,486 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:17,486 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:17,490 [INFO] STATE LOAD: MemAvailable=1933 MB
+2026-12-20 13:51:18,657 [INFO] [INFO] Allocated chunk 26 (128 MB). Total: 3328 MB
+2026-12-20 13:51:18,823 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:18,823 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:18,823 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:18,823 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:18,824 [INFO] STATE LOAD: MemAvailable=1827 MB
+2026-12-20 13:51:19,970 [INFO] [INFO] Allocated chunk 27 (128 MB). Total: 3456 MB
+2026-12-20 13:51:20,120 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:20,121 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:20,121 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:20,121 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:20,124 [INFO] STATE LOAD: MemAvailable=1710 MB
+2026-12-20 13:51:21,244 [INFO] [INFO] Allocated chunk 28 (128 MB). Total: 3584 MB
+2026-12-20 13:51:21,451 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:21,459 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:21,459 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:21,459 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:21,464 [INFO] STATE LOAD: MemAvailable=1631 MB
+2026-12-20 13:51:21,467 [INFO] STATE LOAD: pod snapshot
+2026-12-20 13:51:21,467 [INFO] STATE LOAD: NAME QOS PHASE READY RESTARTS STATE LAST_REASON EXIT PIDS
+2026-12-20 13:51:21,951 [INFO] STATE LOAD: qos-guaranteed-pod Guaranteed Running ready=True restarts=0 state=running last=- exit=- pids=14447
+2026-12-20 13:51:21,952 [INFO] STATE LOAD: qos-burstable-pod Burstable Running ready=True restarts=0 state=running last=- exit=- pids=14410
+2026-12-20 13:51:21,952 [INFO] STATE LOAD: qos-besteffort-pod BestEffort Running ready=True restarts=0 state=running last=- exit=- pids=14406
+2026-12-20 13:51:21,952 [INFO] STATE LOAD: MemoryPressure=False DiskPressure=False PIDPressure=False Ready=True
+2026-12-20 13:51:21,955 [INFO] STATE LOAD: MemAvailable=1644 MB
+2026-12-20 13:51:23,055 [INFO] [INFO] Allocated chunk 29 (128 MB). Total: 3712 MB
+2026-12-20 13:51:23,223 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:23,225 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:23,225 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:23,225 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:23,227 [INFO] STATE LOAD: MemAvailable=1624 MB
+2026-12-20 13:51:24,327 [INFO] [INFO] Allocated chunk 30 (128 MB). Total: 3840 MB
+2026-12-20 13:51:24,478 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:24,479 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:24,479 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:24,479 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:24,482 [INFO] STATE LOAD: MemAvailable=1641 MB
+2026-12-20 13:51:25,577 [INFO] [INFO] Allocated chunk 31 (128 MB). Total: 3968 MB
+2026-12-20 13:51:25,713 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:25,714 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:25,714 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:25,714 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:25,716 [INFO] STATE LOAD: MemAvailable=1617 MB
+2026-12-20 13:51:26,859 [INFO] [INFO] Allocated chunk 32 (128 MB). Total: 4096 MB
+2026-12-20 13:51:27,050 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:27,051 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:27,051 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:27,051 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:27,054 [INFO] STATE LOAD: MemAvailable=1568 MB
+2026-12-20 13:51:27,056 [INFO] STATE LOAD: pod snapshot
+2026-12-20 13:51:27,056 [INFO] STATE LOAD: NAME QOS PHASE READY RESTARTS STATE LAST_REASON EXIT PIDS
+2026-12-20 13:51:27,513 [INFO] STATE LOAD: qos-guaranteed-pod Guaranteed Running ready=True restarts=0 state=running last=- exit=- pids=14447
+2026-12-20 13:51:27,514 [INFO] STATE LOAD: qos-burstable-pod Burstable Running ready=True restarts=0 state=running last=- exit=- pids=14410
+2026-12-20 13:51:27,514 [INFO] STATE LOAD: qos-besteffort-pod BestEffort Running ready=True restarts=0 state=running last=- exit=- pids=14406
+2026-12-20 13:51:27,514 [INFO] STATE LOAD: MemoryPressure=False DiskPressure=False PIDPressure=False Ready=True
+2026-12-20 13:51:27,517 [INFO] STATE LOAD: MemAvailable=1610 MB
+2026-12-20 13:51:28,632 [INFO] [INFO] Allocated chunk 33 (128 MB). Total: 4224 MB
+2026-12-20 13:51:28,837 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:28,837 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:28,837 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:28,837 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:28,846 [INFO] STATE LOAD: MemAvailable=1604 MB
+2026-12-20 13:51:29,916 [INFO] [INFO] Allocated chunk 34 (128 MB). Total: 4352 MB
+2026-12-20 13:51:30,086 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:30,087 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:30,087 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:30,087 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:30,089 [INFO] STATE LOAD: MemAvailable=1588 MB
+2026-12-20 13:51:31,158 [INFO] [INFO] Allocated chunk 35 (128 MB). Total: 4480 MB
+2026-12-20 13:51:31,316 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:31,318 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:31,319 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:31,319 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:31,320 [INFO] STATE LOAD: MemAvailable=1540 MB
+2026-12-20 13:51:32,420 [INFO] [INFO] Allocated chunk 36 (128 MB). Total: 4608 MB
+2026-12-20 13:51:32,597 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:32,598 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:32,598 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:32,598 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:32,600 [INFO] STATE LOAD: MemAvailable=1552 MB
+2026-12-20 13:51:32,601 [INFO] STATE LOAD: pod snapshot
+2026-12-20 13:51:32,601 [INFO] STATE LOAD: NAME QOS PHASE READY RESTARTS STATE LAST_REASON EXIT PIDS
+2026-12-20 13:51:33,062 [INFO] STATE LOAD: qos-guaranteed-pod Guaranteed Running ready=True restarts=0 state=running last=- exit=- pids=14447
+2026-12-20 13:51:33,063 [INFO] STATE LOAD: qos-burstable-pod Burstable Running ready=True restarts=0 state=running last=- exit=- pids=14410
+2026-12-20 13:51:33,063 [INFO] STATE LOAD: qos-besteffort-pod BestEffort Running ready=True restarts=0 state=running last=- exit=- pids=14406
+2026-12-20 13:51:33,063 [INFO] STATE LOAD: MemoryPressure=False DiskPressure=False PIDPressure=False Ready=True
+2026-12-20 13:51:33,066 [INFO] STATE LOAD: MemAvailable=1520 MB
+2026-12-20 13:51:34,153 [INFO] [INFO] Allocated chunk 37 (128 MB). Total: 4736 MB
+2026-12-20 13:51:34,281 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:34,282 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:34,282 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:34,282 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:34,284 [INFO] STATE LOAD: MemAvailable=1418 MB
+2026-12-20 13:51:35,381 [INFO] [INFO] Allocated chunk 38 (128 MB). Total: 4864 MB
+2026-12-20 13:51:35,504 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:35,504 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:35,504 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:35,504 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:35,507 [INFO] STATE LOAD: MemAvailable=1272 MB
+2026-12-20 13:51:36,628 [INFO] [INFO] Allocated chunk 39 (128 MB). Total: 4992 MB
+2026-12-20 13:51:36,790 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:36,791 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:36,791 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:36,791 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:36,793 [INFO] STATE LOAD: MemAvailable=1159 MB
+2026-12-20 13:51:37,880 [INFO] [INFO] Allocated chunk 40 (128 MB). Total: 5120 MB
+2026-12-20 13:51:38,080 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:38,082 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:38,083 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:38,084 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:38,089 [INFO] STATE LOAD: MemAvailable=1016 MB
+2026-12-20 13:51:38,089 [INFO] STATE LOAD: pod snapshot
+2026-12-20 13:51:38,089 [INFO] STATE LOAD: NAME QOS PHASE READY RESTARTS STATE LAST_REASON EXIT PIDS
+2026-12-20 13:51:38,628 [INFO] STATE LOAD: qos-guaranteed-pod Guaranteed Running ready=True restarts=0 state=running last=- exit=- pids=14447
+2026-12-20 13:51:38,630 [INFO] STATE LOAD: qos-burstable-pod Burstable Running ready=True restarts=0 state=running last=- exit=- pids=14410
+2026-12-20 13:51:38,631 [INFO] STATE LOAD: qos-besteffort-pod BestEffort Running ready=True restarts=0 state=running last=- exit=- pids=14406
+2026-12-20 13:51:38,631 [INFO] STATE LOAD: MemoryPressure=False DiskPressure=False PIDPressure=False Ready=True
+2026-12-20 13:51:38,633 [INFO] STATE LOAD: MemAvailable=1010 MB
+2026-12-20 13:51:39,700 [INFO] [INFO] Allocated chunk 41 (128 MB). Total: 5248 MB
+2026-12-20 13:51:39,878 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:39,879 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:39,879 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:39,879 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:39,881 [INFO] STATE LOAD: MemAvailable=876 MB
+2026-12-20 13:51:40,940 [INFO] [INFO] Allocated chunk 42 (128 MB). Total: 5376 MB
+2026-12-20 13:51:41,100 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:41,101 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:41,101 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:41,101 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:41,103 [INFO] STATE LOAD: MemAvailable=743 MB
+2026-12-20 13:51:42,163 [INFO] [INFO] Allocated chunk 43 (128 MB). Total: 5504 MB
+2026-12-20 13:51:42,319 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:42,320 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:42,320 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:42,320 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:42,323 [INFO] STATE LOAD: MemAvailable=646 MB
+2026-12-20 13:51:43,397 [INFO] [INFO] Allocated chunk 44 (128 MB). Total: 5632 MB
+2026-12-20 13:51:43,544 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:43,545 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:43,545 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:43,546 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:43,547 [INFO] STATE LOAD: MemAvailable=498 MB
+2026-12-20 13:51:43,550 [INFO] STATE LOAD: pod snapshot
+2026-12-20 13:51:43,550 [INFO] STATE LOAD: NAME QOS PHASE READY RESTARTS STATE LAST_REASON EXIT PIDS
+2026-12-20 13:51:45,904 [INFO] STATE LOAD: qos-guaranteed-pod Guaranteed Running ready=True restarts=0 state=running last=- exit=- pids=14447
+2026-12-20 13:51:45,908 [INFO] STATE LOAD: qos-burstable-pod Burstable Running ready=True restarts=0 state=running last=- exit=- pids=14410
+2026-12-20 13:51:45,908 [INFO] STATE LOAD: qos-besteffort-pod BestEffort Running ready=True restarts=0 state=running last=- exit=- pids=14406
+2026-12-20 13:51:45,908 [INFO] STATE LOAD: MemoryPressure=False DiskPressure=False PIDPressure=False Ready=True
+2026-12-20 13:51:45,910 [INFO] STATE LOAD: MemAvailable=511 MB
+2026-12-20 13:51:46,967 [INFO] [INFO] Allocated chunk 45 (128 MB). Total: 5760 MB
+2026-12-20 13:51:47,111 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:47,114 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:47,114 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:47,114 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:47,117 [INFO] STATE LOAD: MemAvailable=416 MB
+2026-12-20 13:51:48,175 [INFO] [INFO] Allocated chunk 46 (128 MB). Total: 5888 MB
+2026-12-20 13:51:48,346 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:48,347 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:48,347 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:48,347 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:48,347 [INFO] STATE LOAD: MemAvailable=296 MB
+2026-12-20 13:51:49,753 [INFO] [INFO] Allocated chunk 47 (128 MB). Total: 6016 MB
+2026-12-20 13:51:51,374 [INFO] STATE LOAD: local process snapshot
+2026-12-20 13:51:51,394 [INFO] STATE LOAD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:51,394 [INFO] STATE LOAD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:51,394 [INFO] STATE LOAD: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:51,395 [INFO] STATE LOAD: MemAvailable=169 MB
+2026-12-20 13:51:51,399 [INFO] [OOM_EVENT] Growth stopped: memavailable-low after 6016 MB
+2026-12-20 13:51:51,405 [INFO] PEAK: stop reason memavailable-low, allocated chunks kept in memory.
+2026-12-20 13:51:51,451 [INFO] STATE PEAK: local process snapshot
+2026-12-20 13:51:51,626 [INFO] STATE PEAK: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:51,667 [INFO] STATE PEAK: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:51,667 [INFO] STATE PEAK: qos-besteffort-pod pids_before=14406 pids_now=14406
+2026-12-20 13:51:51,667 [INFO] STATE PEAK: MemAvailable=157 MB
+2026-12-20 13:51:51,667 [INFO] PEAK: holding combined load for 3 seconds.
+2026-12-20 13:51:54,014 [INFO] [OOM_EVENT] BestEffort process changed during hold.
+2026-12-20 13:51:54,217 [INFO] STATE PEAK_HOLD: local process snapshot
+2026-12-20 13:51:54,220 [INFO] STATE PEAK_HOLD: qos-guaranteed-pod pids_before=14447 pids_now=14447
+2026-12-20 13:51:54,220 [INFO] STATE PEAK_HOLD: qos-burstable-pod pids_before=14410 pids_now=14410
+2026-12-20 13:51:54,220 [INFO] STATE PEAK_HOLD: qos-besteffort-pod pids_before=14406 pids_now=-
+2026-12-20 13:51:54,220 [INFO] STATE PEAK_HOLD: MemAvailable=176 MB
+2026-12-20 13:51:54,373 [INFO] STOP: CPU stress test completed.
+2026-12-20 13:51:54,374 [INFO] STOP: Memory stress test finished.
+2026-12-20 13:51:56,376 [INFO] STATE AFTER: pod snapshot
+2026-12-20 13:51:56,376 [INFO] STATE AFTER: NAME QOS PHASE READY RESTARTS STATE LAST_REASON EXIT PIDS
+2026-12-20 13:51:56,562 [INFO] STATE AFTER: qos-guaranteed-pod Guaranteed Running ready=True restarts=0 state=running last=- exit=- pids=14447
+2026-12-20 13:51:56,562 [INFO] STATE AFTER: qos-burstable-pod Burstable Running ready=True restarts=0 state=running last=- exit=- pids=14410
+2026-12-20 13:51:56,562 [INFO] STATE AFTER: qos-besteffort-pod BestEffort Running ready=True restarts=1 state=running last=OOMKilled exit=137 pids=15351
+2026-12-20 13:51:56,562 [INFO] STATE AFTER: MemoryPressure=False DiskPressure=False PIDPressure=False Ready=True
+2026-12-20 13:51:56,562 [INFO] STATE AFTER: MemAvailable=5215 MB
+2026-12-20 13:51:56,562 [INFO] STOP: Lab 5 workload execution finished successfully.
